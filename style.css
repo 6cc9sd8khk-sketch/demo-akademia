@@ -1,0 +1,235 @@
+/* AKADEMIA v2 — «Одна домашка, три кабинета» */
+:root{--bg:#F6F5F1;--wh:#fff;--ink:#13121F;--mut:#6E6C7E;--ln:#E4E2EA;--vi:#5B4BFF;--vi2:#ECEAFF;--li:#D4F24A;--co:#FF6B4A;--sk:#7CC6FF;--gr:#19B36B;--gr2:#E4F7ED;--or:#F59E0B;--or2:#FFF3DC;--rd:#EF4444;
+  --k-c:#5B4BFF;--k-t:#fff;--k-grain:.035;--pad:40px;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{overflow-x:clip;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Geologica,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Geologica;font-weight:600;margin:0;line-height:1;letter-spacing:-.045em}
+p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+.w{padding-left:var(--pad);padding-right:var(--pad)}
+.mono,.ey{font:500 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.02em;text-transform:uppercase}
+.ey{display:inline-flex;align-items:center;gap:10px;color:var(--vi)}
+.ey::before{content:"";width:8px;height:8px;background:var(--vi);border-radius:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border-radius:16px;background:var(--vi);color:#fff;font:600 15px Geologica;position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ln)}.btn.o:hover{color:#fff}
+.btn.li{background:var(--li);color:var(--ink)}.btn.li:hover{color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font:600 21px Geologica;letter-spacing:-.04em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--vi);display:grid;place-items:center;color:#fff;font:700 17px Geologica;font-style:normal;position:relative;overflow:hidden}
+.logo i::after{content:"";position:absolute;right:-6px;bottom:-6px;width:16px;height:16px;border-radius:50%;background:var(--li)}
+
+/* прелоадер */
+.pl{position:fixed;inset:0;z-index:10000;background:var(--vi);color:#fff;display:grid;place-items:center}
+.pl.off{visibility:hidden}
+.pl-in{display:flex;align-items:center;gap:22px;font:600 clamp(40px,7vw,96px)/1 Geologica;letter-spacing:-.05em}
+.pl-in svg{width:clamp(80px,12vw,150px);overflow:visible}
+.pl-in span{display:inline-block}
+
+/* шапка */
+.hd{position:fixed;top:14px;left:var(--pad);right:var(--pad);z-index:60;height:64px;display:flex;align-items:center;gap:30px;padding:0 10px 0 18px;border-radius:20px;background:rgba(246,245,241,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(19,18,31,.06);transition:transform .6s var(--ease)}
+.hd.hid{transform:translateY(-130%)}
+.hd nav{display:flex;gap:26px;margin-left:auto;font:500 15px Geologica}
+.hd nav a{color:var(--mut);transition:color .3s}.hd nav a:hover{color:var(--ink)}
+.hd .btn{height:46px;border-radius:13px;padding:0 18px;font-size:14px}
+
+/* герой */
+.hero{position:relative;min-height:100vh;padding-top:150px;padding-bottom:60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(52px,6.4vw,118px);letter-spacing:-.06em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--li) 62%,var(--li) 92%,transparent 92%)}
+.hero .ld{font-size:19px;color:var(--mut);max-width:520px;margin:28px 0 36px}
+.h-b{display:flex;gap:10px;flex-wrap:wrap}
+.h-n{display:flex;gap:30px;margin-top:46px;flex-wrap:wrap}
+.h-n b{display:block;font:600 34px Geologica;letter-spacing:-.04em}
+.h-n span{font-size:14px;color:var(--mut)}
+.h-v{position:relative;height:640px}
+.uc{position:absolute;background:#fff;border-radius:22px;box-shadow:0 30px 60px -30px rgba(19,18,31,.28),inset 0 0 0 1px rgba(19,18,31,.05);padding:18px;will-change:transform}
+.uc small{display:block;font:500 11px 'IBM Plex Mono';text-transform:uppercase;color:var(--mut)}
+.uc b{font:600 26px Geologica;letter-spacing:-.04em}
+.uc.c1{left:6%;top:2%;width:300px;padding:0;overflow:hidden}
+.uc.c1 .cv{height:150px;position:relative;background:var(--vi) center/cover}
+.uc.c1 .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(91,75,255,.85),rgba(91,75,255,.2))}
+.uc.c1 .cv span{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff;font:600 22px Geologica;letter-spacing:-.04em}
+.uc.c1 .bd{padding:16px 18px 18px}
+.pbar{height:8px;border-radius:8px;background:var(--vi2);overflow:hidden;margin:10px 0 8px}.pbar i{display:block;height:100%;border-radius:8px;background:var(--vi)}
+.uc.c2{right:2%;top:12%;width:250px}
+.uc.c2 .gr{display:flex;gap:6px;margin-top:10px}.uc.c2 .gr i{width:34px;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font:600 15px Geologica;font-style:normal}.uc.c2 .gr i.on{background:var(--li)}
+.uc.c3{left:0;bottom:8%;width:330px}
+.uc.c3 .ch{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:12px}.uc.c3 .ch i{flex:1;border-radius:8px 8px 3px 3px;background:var(--vi2)}.uc.c3 .ch i:last-child{background:var(--vi)}
+.uc.c4{right:8%;bottom:16%;width:260px;display:flex;gap:12px;align-items:center}
+.ring{width:64px;height:64px;flex:none;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 16px Geologica}
+.uc.c5{left:42%;top:44%;width:210px;background:var(--ink);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+.uc.c5 i{width:34px;height:34px;border-radius:50%;background:var(--li);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.uc.c5 p{font-size:13px;line-height:1.35}
+.uc.c5 p small{color:#A9A6BD}
+.av{display:flex}.av i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-8px;display:grid;place-items:center;font:600 11px Geologica;color:#fff;font-style:normal}.av i:first-child{margin-left:0}
+
+.mq{overflow:hidden;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:22px 0}
+.mq-t{display:flex;width:max-content}
+.mq-t div{display:flex;gap:40px;padding-right:40px;font:500 30px Geologica;letter-spacing:-.04em;white-space:nowrap;align-items:center;color:var(--mut)}
+.mq-t div i{width:10px;height:10px;border-radius:3px;background:var(--vi);transform:rotate(45deg)}
+
+/* сцена: три кабинета */
+.fl{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--ink);color:#fff}
+.fl-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:96px var(--pad) 34px;gap:26px}
+.fl-t{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.fl-t h2{font-size:clamp(34px,3.6vw,62px);max-width:14ch}
+.fl-t h2 em{font-style:normal;color:var(--li)}
+.fl-c{max-width:380px;min-height:96px}
+.fl-c small{font:500 12px 'IBM Plex Mono';color:var(--li);text-transform:uppercase}
+.fl-c p{font-size:17px;color:#C9C6DA;margin-top:6px}
+.fl-st{display:flex;gap:6px;margin-top:12px}.fl-st i{flex:1;height:3px;border-radius:3px;background:#2E2C45}.fl-st i.on{background:var(--li)}
+.fl-p{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;min-height:0;position:relative}
+.pn{background:#1E1C30;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:0;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #2E2C45;transition:box-shadow .4s}
+.pn.on{box-shadow:inset 0 0 0 2px var(--li)}
+.pn-h{display:flex;align-items:center;gap:10px}
+.pn-h i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 13px Geologica;font-style:normal;color:#fff}
+.pn-h b{font:600 16px Geologica;display:block;line-height:1.2}.pn-h small{font:500 11px 'IBM Plex Mono';color:#8E8BA6;text-transform:uppercase}
+.pn-h .bdg{margin-left:auto;font:600 12px 'IBM Plex Mono';background:#2E2C45;border-radius:99px;padding:4px 10px}
+.pn .box{background:#26243A;border-radius:16px;padding:14px}
+.pn .lbl{font:500 11px 'IBM Plex Mono';text-transform:uppercase;color:#8E8BA6;margin-bottom:6px}
+.ta{min-height:84px;font-size:14px;line-height:1.5;color:#E7E5F5}
+.ta .cur{display:inline-block;width:2px;height:16px;background:var(--li);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.sb{height:42px;border-radius:12px;background:var(--vi);display:grid;place-items:center;font:600 14px Geologica;transition:background .3s}
+.sb.dn{background:var(--gr)}
+.mods{display:grid;gap:6px}
+.mods div{display:flex;gap:10px;align-items:center;font-size:13.5px;color:#C9C6DA;padding:8px 10px;border-radius:12px;background:#26243A}
+.mods div i{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12px;background:#33314C;flex:none}
+.mods div.dn i{background:var(--gr);color:#fff}.mods div.cu{box-shadow:inset 0 0 0 1.5px var(--vi)}
+.mods div.lk{opacity:.5}
+.st-r{display:flex;align-items:center;gap:14px}
+.st-r .ring{width:70px;height:70px}
+.st-r .ring b{color:#fff}
+.q{display:grid;gap:6px}
+.q div{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:#26243A;font-size:13px}
+.q div i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 11px Geologica;font-style:normal;flex:none}
+.q div span{margin-left:auto;font:500 11px 'IBM Plex Mono';border-radius:99px;padding:3px 8px;background:#3A2F14;color:var(--or)}
+.q div span.ok{background:#173B2A;color:#5BE09A}
+.q div.nw{box-shadow:inset 0 0 0 1.5px var(--li)}
+.stars{display:flex;gap:6px}.stars i{flex:1;height:38px;border-radius:10px;background:#26243A;display:grid;place-items:center;font:600 15px Geologica;font-style:normal;transition:background .3s,color .3s}.stars i.on{background:var(--li);color:var(--ink)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kp div{background:#26243A;border-radius:14px;padding:12px}
+.kp b{display:block;font:600 26px Geologica;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kp small{font:500 10px 'IBM Plex Mono';color:#8E8BA6;text-transform:uppercase}
+.kp em{font-style:normal;font:500 11px 'IBM Plex Mono';color:#5BE09A}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:#3B3870}
+.bars i.on{background:var(--li)}
+.feed{display:grid;gap:6px;font-size:12.5px;color:#C9C6DA}
+.feed div{display:flex;gap:8px;align-items:center}.feed div::before{content:"";width:6px;height:6px;border-radius:50%;background:#5BE09A;flex:none}
+.feed div.nw{color:#fff}
+.pk{position:absolute;z-index:5;width:170px;background:var(--li);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.3;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);pointer-events:none;opacity:0}
+.pk b{display:block;font:600 13px Geologica}
+
+/* роли */
+.rl{padding:150px 0 120px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+.sh h2{font-size:clamp(44px,5.4vw,100px)}
+.sh p{max-width:420px;color:var(--mut)}
+.rl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
+.ro{background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:16px;min-height:460px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ln);transform-style:preserve-3d;transition:box-shadow .4s}
+.ro:hover{box-shadow:inset 0 0 0 2px var(--vi),0 40px 60px -40px rgba(91,75,255,.5)}
+.ro .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center}
+.ro .ic svg{width:32px;height:32px}
+.ro h3{font-size:34px}
+.ro ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--mut)}
+.ro li{display:flex;gap:10px}.ro li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--vi);margin-top:9px;flex:none}
+.ro .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:600 16px Geologica;padding-top:18px;border-top:1px solid var(--ln)}
+.ro .go i{width:46px;height:46px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;transition:background .3s,transform .5s var(--ease)}
+.ro:hover .go i{background:var(--vi);transform:rotate(-45deg)}
+.ro .pw{font:500 12px 'IBM Plex Mono';color:var(--mut)}
+
+/* возможности */
+.ft-g{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;padding-bottom:130px}
+.fb{background:#fff;border-radius:28px;padding:28px;box-shadow:inset 0 0 0 1px var(--ln);display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative;min-height:300px}
+.fb:nth-child(1){grid-column:span 4}.fb:nth-child(2){grid-column:span 2}.fb:nth-child(3),.fb:nth-child(4),.fb:nth-child(5){grid-column:span 2}
+.fb h3{font-size:26px}.fb p{color:var(--mut);max-width:440px}
+.fb .vis{margin-top:auto}
+.fb.dk{background:var(--ink);color:#fff}.fb.dk p{color:#A9A6BD}
+.fb.vi{background:var(--vi);color:#fff}.fb.vi p{color:#D9D4FF}
+.drip{display:flex;gap:8px;align-items:flex-end}
+.drip div{flex:1;border-radius:14px;padding:12px;background:var(--bg);font-size:13px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.drip div b{font:600 14px Geologica}.drip div small{font:500 11px 'IBM Plex Mono';color:var(--mut)}
+.drip div.op{background:var(--li)}.drip div.lk{opacity:.55}
+.cert{background:#fff;color:var(--ink);border-radius:16px;padding:16px;transform:rotate(-4deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.cert b{font:600 18px Geologica;display:block;margin:6px 0 2px}.cert small{font:500 10px 'IBM Plex Mono';color:var(--mut)}
+.msg{display:grid;gap:8px}
+.msg div{background:rgba(255,255,255,.14);border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:13.5px;max-width:90%}
+.msg div:nth-child(2){justify-self:end;background:#fff;color:var(--ink);border-radius:16px 16px 4px 16px}
+.pay{display:flex;gap:8px;flex-wrap:wrap}.pay span{font:500 12px 'IBM Plex Mono';border-radius:99px;padding:6px 12px;background:var(--bg)}
+
+/* калькулятор */
+.calc{padding:0 0 140px}
+.cl-g{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+.cl-in,.cl-out{border-radius:32px;padding:36px}
+.cl-in{background:#fff;box-shadow:inset 0 0 0 1px var(--ln);display:grid;gap:26px;align-content:start}
+.cl-in label{display:grid;gap:10px}
+.cl-in label span{display:flex;justify-content:space-between;font:500 15px Geologica}
+.cl-in label span b{font:600 22px Geologica;letter-spacing:-.03em;color:var(--vi)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--vi) var(--v,50%),var(--vi2) var(--v,50%));outline:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--vi);box-shadow:0 4px 10px rgba(91,75,255,.35)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--vi)}
+.svc{display:grid;gap:8px}
+.svc label{display:flex!important;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg);cursor:pointer;font-size:15px}
+.svc label input{accent-color:var(--vi);width:18px;height:18px;margin:0}
+.svc label em{margin-left:auto;font:500 13px 'IBM Plex Mono';font-style:normal;color:var(--mut)}
+.cl-out{background:var(--ink);color:#fff;display:flex;flex-direction:column;gap:22px}
+.cl-out small{font:500 12px 'IBM Plex Mono';color:#A9A6BD;text-transform:uppercase}
+.cmpb{display:grid;gap:14px}
+.cmpb div{display:grid;gap:8px}
+.cmpb div span{display:flex;justify-content:space-between;font-size:15px;color:#C9C6DA}
+.cmpb div span b{color:#fff;font:600 18px Geologica}
+.cmpb div i{display:block;height:16px;border-radius:8px;background:#3B3870}
+.cmpb div i u{display:block;height:100%;border-radius:8px;background:var(--co)}
+.cmpb div:last-child i u{background:var(--li)}
+.sav{margin-top:auto;border-top:1px solid #2E2C45;padding-top:22px}
+.sav b{display:block;font:600 clamp(56px,6vw,104px)/1 Geologica;letter-spacing:-.06em;color:var(--li);font-variant-numeric:tabular-nums}
+.sav p{color:#A9A6BD;font-size:14px;margin-top:8px}
+
+/* отзыв */
+.qt{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;padding-bottom:140px}
+.qt figure{margin:0;border-radius:32px;overflow:hidden;aspect-ratio:4/4.4}
+.qt img{width:100%;height:116%;object-fit:cover;margin-top:-8%}
+.qt blockquote{margin:0;font:500 clamp(28px,2.8vw,46px)/1.15 Geologica;letter-spacing:-.035em}
+.qt blockquote em{font-style:normal;background:linear-gradient(transparent 60%,var(--li) 60%)}
+.qt cite{display:block;margin-top:26px;font-style:normal;color:var(--mut)}
+.qt cite b{color:var(--ink);font-weight:600}
+
+/* CTA */
+.cta{margin:0 16px;border-radius:44px;background:var(--vi);color:#fff;padding:120px 0 0;overflow:hidden;position:relative}
+.cta h2{font-size:clamp(50px,7.4vw,140px);text-align:center;max-width:12ch;margin:0 auto}
+.cta p{text-align:center;color:#D9D4FF;max-width:520px;margin:26px auto 36px}
+.cta-b{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.cta .btn{background:#fff;color:var(--ink)}.cta .btn:hover{color:#fff}
+.cta .btn.li{background:var(--li)}
+.ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:110px;padding:26px 0;border-top:1px solid rgba(255,255,255,.2);font:500 12px 'IBM Plex Mono';text-transform:uppercase;color:#D9D4FF}
+.big{font:600 clamp(110px,22vw,400px)/.75 Geologica;letter-spacing:-.07em;text-align:center;color:rgba(255,255,255,.12);margin-top:60px;white-space:nowrap}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font:500 14px Geologica;transform:translate(-50%,180%);transition:transform .6s var(--ease);pointer-events:none;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+.toast.op{transform:translate(-50%,0)}
+
+@media (max-width:1100px){.uc.c1{width:250px}.uc.c3{width:280px}.ft-g{grid-template-columns:1fr 1fr}.fb:nth-child(n){grid-column:span 1}.fb:nth-child(1){grid-column:span 2}}
+@media (max-width:900px){
+  :root{--pad:16px}
+  .hd{top:10px;height:58px}.hd nav{display:none}.hd .btn{margin-left:auto}
+  .hero{grid-template-columns:1fr;padding-top:120px;min-height:0}
+  .hero h1{font-size:clamp(44px,12.4vw,80px)}
+  .h-v{height:470px;margin:0 -6px}
+  .uc{transform-origin:0 0}
+  .uc.c1{width:220px;left:0}.uc.c1 .cv{height:100px}.uc.c2{width:200px;top:30%;right:0}.uc.c3{width:240px;bottom:2%}.uc.c4{right:0;bottom:30%;width:200px}.uc.c5{left:auto;right:4%;top:2%;width:180px}
+  .mq-t div{font-size:22px}
+  .fl-in{padding:80px var(--pad) 20px;gap:14px}
+  .fl-t{flex-direction:column;align-items:flex-start;gap:10px}.fl-t h2{font-size:30px}.fl-c{min-height:84px}.fl-c p{font-size:15px}
+  .fl-p{display:flex;gap:14px}
+  .pn{flex:0 0 100%;padding:16px}
+  .rl{padding:90px 0}
+  .rl-g{grid-template-columns:1fr}.ro{min-height:0}
+  .ft-g{grid-template-columns:1fr;padding-bottom:90px}.fb:nth-child(n){grid-column:auto}.fb{min-height:0}
+  .cl-g{grid-template-columns:1fr}.cl-in,.cl-out{padding:24px;border-radius:26px}
+  .qt{grid-template-columns:1fr;gap:30px;padding-bottom:90px}
+  .cta{margin:0 8px;border-radius:30px;padding-top:80px}
+}
+.w{padding-left:var(--pad);padding-right:var(--pad)}

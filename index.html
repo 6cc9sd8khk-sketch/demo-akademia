@@ -3,210 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akademia — онлайн-школа с личными кабинетами</title>
-<meta name="description" content="Платформа онлайн-школы: курсы, уроки, домашние задания, кабинеты ученика, преподавателя и администратора.">
+<title>Akademia — своя платформа онлайн-школы: курсы, домашки, кабинеты</title>
+<meta name="description" content="Платформа онлайн-школы с кабинетами ученика, преподавателя и администратора. Уроки, проверка домашних заданий, оплата, сертификаты и аналитика — в одном месте.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%235B4BFF%22/%3E%3Ccircle cx=%2227%22 cy=%2227%22 r=%227%22 fill=%22%23D4F24A%22/%3E%3Cpath d=%22M9 23l7-15 7 15M12 18h8%22 stroke=%22%23fff%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F5F6FA;--wh:#fff;--ink:#0F1222;--mut:#6B7080;--ln:#E6E8EF;--pr:#5B5BF7;--pr2:#EEEEFF;--gr:#12B76A;--gr2:#E7F8EF;--or:#F79009;--or2:#FFF4E5;--rd:#F04438}
-*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.55 Manrope,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.1}p{margin:0}a{color:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pr);color:#fff;border:0;border-radius:12px;padding:13px 20px;font:700 14px Manrope;cursor:pointer;text-decoration:none;transition:.15s}
-.btn:hover{filter:brightness(1.08)}.btn.g{background:var(--wh);color:var(--ink);border:1.5px solid var(--ln)}.btn.s{padding:8px 14px;font-size:13px;border-radius:10px}.btn.ok{background:var(--gr)}
-.w{max-width:1200px;margin:0 auto;padding:0 22px}
-.hide{display:none!important}
-/* ===== лендинг ===== */
-.lh{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font:800 20px Manrope;text-decoration:none}.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#5B5BF7,#9B6BFF);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
-.lhero{text-align:center;padding:60px 0 40px}.lhero h1{font-size:clamp(40px,5.6vw,72px);max-width:900px;margin:0 auto}.lhero h1 span{background:linear-gradient(90deg,#5B5BF7,#C26BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lhero p{font-size:19px;color:var(--mut);max-width:620px;margin:22px auto 30px}
-.shot{background:var(--wh);border-radius:24px;box-shadow:0 40px 80px rgba(15,18,34,.12);border:1px solid var(--ln);overflow:hidden;margin-top:50px;text-align:left}
-.shot .bar{height:38px;background:#F0F1F6;display:flex;align-items:center;gap:6px;padding:0 14px}.shot .bar i{width:11px;height:11px;border-radius:50%;background:#D4D6DE}
-.who{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;padding-bottom:80px}
-.who figure{margin:0;border-radius:24px;overflow:hidden;position:relative;aspect-ratio:4/5}
-.who figure:first-child{aspect-ratio:auto}
-.who img{width:100%;height:100%;object-fit:cover;display:block}
-.who figcaption{position:absolute;inset:auto 12px 12px 12px;background:rgba(255,255,255,.95);border-radius:16px;padding:14px 16px}
-.who figcaption b{display:block;font-size:17px}.who figcaption span{color:var(--mut);font-size:14px}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:80px 0}.feat div{background:var(--wh);border-radius:20px;padding:26px;border:1px solid var(--ln)}.feat b{font-size:28px}.feat h3{font-size:19px;margin:14px 0 6px}.feat p{color:var(--mut);font-size:14px}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:80px}
-.role{background:var(--wh);border:1.5px solid var(--ln);border-radius:20px;padding:24px;cursor:pointer;text-align:left;font:inherit;transition:.2s;display:flex;flex-direction:column;gap:10px}
-.role:hover{border-color:var(--pr);transform:translateY(-3px);box-shadow:0 14px 30px rgba(91,91,247,.12)}
-.role .av{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px}.role h3{font-size:20px}.role p{color:var(--mut);font-size:14px}.role span{color:var(--pr);font-weight:700;font-size:14px;margin-top:auto}
-footer{padding:30px 0;color:var(--mut);font-size:13px;border-top:1px solid var(--ln)}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-/* ===== логин ===== */
-.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 30% 20%,#E4E3FF,transparent 50%),var(--bg)}
-.lc{background:var(--wh);border-radius:24px;padding:36px;width:min(420px,100%);box-shadow:0 30px 70px rgba(15,18,34,.1);display:grid;gap:14px}
-.lc input{border:1.5px solid var(--ln);border-radius:12px;padding:13px 14px;font:500 15px Manrope;outline:none;width:100%}.lc input:focus{border-color:var(--pr)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1.5px solid var(--ln);background:var(--wh);border-radius:100px;padding:6px 12px;font:600 13px Manrope;cursor:pointer}.chips button:hover{border-color:var(--pr);color:var(--pr)}
-.er{color:var(--rd);font-size:13px;min-height:18px}
-/* ===== приложение ===== */
-.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-.sb{background:var(--ink);color:#C9CBD6;padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
-.sb .logo{color:#fff;padding:0 8px 20px}
-.sb a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;text-decoration:none;font-weight:600;cursor:pointer}.sb a:hover{background:#1C2033;color:#fff}.sb a.on{background:#262B44;color:#fff}
-.sb a b{margin-left:auto;background:var(--pr);color:#fff;font-size:11px;border-radius:10px;padding:1px 7px}
-.sb .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#1C2033}
-.sb .me i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800}.sb .me small{display:block;color:#8A8EA3;font-size:12px}
-.sb .me button{margin-left:auto;background:none;border:0;color:#8A8EA3;cursor:pointer;font-size:18px}
-.main{padding:28px 32px 60px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}.top h1{font-size:28px}.top p{color:var(--mut)}
-.mbar{display:none}
-.card{background:var(--wh);border:1px solid var(--ln);border-radius:18px;padding:20px}
-.g2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.kpi small{color:var(--mut);font-weight:600}.kpi b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:4px}.kpi span{font-size:12px;font-weight:700}
-.up{color:var(--gr)}.dn{color:var(--rd)}
-.course{display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:.2s}.course:hover{border-color:var(--pr)}
-.course .cv{height:110px;border-radius:12px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:800;font-size:18px}
-.pb{height:8px;background:var(--ln);border-radius:8px;overflow:hidden}.pb i{display:block;height:100%;background:var(--pr);border-radius:8px;transition:width .6s}
-.mut{color:var(--mut);font-size:13px}
-.list{display:grid}.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}.li:last-child{border:0}
-.tag{display:inline-block;border-radius:100px;padding:3px 10px;font-size:12px;font-weight:700}.t-ok{background:var(--gr2);color:var(--gr)}.t-w{background:var(--or2);color:var(--or)}.t-p{background:var(--pr2);color:var(--pr)}.t-r{background:#FEECEB;color:var(--rd)}
-/* урок */
-.les{display:grid;grid-template-columns:1fr 320px;gap:16px}
-.vid{aspect-ratio:16/9;border-radius:16px;background:linear-gradient(135deg,#1B1F3B,#3B2C7A);position:relative;overflow:hidden;color:#fff;display:grid;place-items:center}
-.vid .pl{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.18);border:0;cursor:pointer;color:#fff;font-size:28px;backdrop-filter:blur(6px)}
-.vid .ctl{position:absolute;left:0;right:0;bottom:0;padding:14px;display:flex;align-items:center;gap:12px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.vid .tl{flex:1;height:5px;background:rgba(255,255,255,.25);border-radius:5px;cursor:pointer}.vid .tl i{display:block;height:100%;background:#fff;border-radius:5px;width:0}
-.vid .sl{position:absolute;left:30px;top:30px;right:30px;font-size:clamp(18px,2.4vw,30px);font-weight:800;line-height:1.2}
-.mods{display:grid;gap:4px}.mods button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:10px;border-radius:10px;font:600 14px Manrope;cursor:pointer}
-.mods button:hover{background:var(--bg)}.mods button.on{background:var(--pr2);color:var(--pr)}.mods button i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none;background:var(--ln)}
-.mods button.dd i{background:var(--gr);color:#fff}.mods button:disabled{opacity:.45;cursor:not-allowed}
-.hw textarea{width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:12px;font:500 14px Manrope;outline:none;resize:vertical;margin:10px 0}
-.drop{border:2px dashed var(--ln);border-radius:12px;padding:16px;text-align:center;color:var(--mut);font-size:13px;cursor:pointer}
-/* проверка */
-.subm{display:grid;grid-template-columns:320px 1fr;gap:16px}
-.sbl button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:12px;border-radius:12px;font:inherit;cursor:pointer}.sbl button:hover{background:var(--bg)}.sbl button.on{background:var(--pr2)}
-.ava{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none}
-.rate{display:flex;gap:6px}.rate button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--ln);background:var(--wh);font:800 15px Manrope;cursor:pointer}.rate button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
-/* админ */
-.chart{display:flex;align-items:flex-end;gap:8px;height:180px;padding-top:10px}
-.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.chart i{width:100%;border-radius:8px 8px 4px 4px;background:var(--pr2);position:relative;transition:height .8s}.chart i b{position:absolute;inset:auto 0 0 0;background:var(--pr);border-radius:8px 8px 4px 4px}
-.chart span{font-size:11px;color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 8px;border-bottom:1px solid var(--ln)}td{padding:12px 8px;border-bottom:1px solid var(--ln)}
-.tsearch{border:1.5px solid var(--ln);border-radius:10px;padding:9px 12px;font:500 14px Manrope;outline:none;min-width:200px}
-.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;border-radius:12px;padding:13px 18px;z-index:90;transform:translateY(120px);transition:.3s;font-size:14px}.toast.op{transform:none}
-.demo{position:fixed;left:270px;bottom:20px;z-index:80;background:var(--or2);color:#8A4B00;border:1px solid #FFD8A8;border-radius:100px;padding:6px 14px;font-size:12px;font-weight:700;white-space:nowrap}
-@media(max-width:860px){.who{grid-template-columns:1fr 1fr}.who figure:first-child{grid-column:1/-1;aspect-ratio:16/10}}
-@media(max-width:1000px){.g4{grid-template-columns:1fr 1fr}.les,.subm,.g2{grid-template-columns:1fr}}
-@media(max-width:860px){.app{grid-template-columns:1fr}.sb{position:fixed;inset:0 auto 0 0;width:260px;z-index:70;transform:translateX(-100%);transition:.3s}.sb.op{transform:none}
- .mbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--wh);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:60}.main{padding:20px 16px 60px}
- .feat,.roles,.g3{grid-template-columns:1fr}.demo{display:none}}
-@media(max-width:520px){.g4{grid-template-columns:1fr 1fr;gap:10px}.kpi b{font-size:22px}.lc{padding:24px}td,th{padding:8px 4px;font-size:12px}.hide-s{display:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="js/kit.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- ЛЕНДИНГ -->
-<div id="land">
-<div class="w lh"><a class="logo" href="#"><i>A</i>Akademia</a><div style="display:flex;gap:8px"><button class="btn g" data-go="login">Войти</button></div></div>
-<div class="w lhero"><span class="tag t-p">Платформа онлайн-школы</span><h1 style="margin-top:18px">Курсы, домашки и прогресс учеников — <span>в одном кабинете</span></h1>
-<p>Своя платформа вместо пяти сервисов: уроки с видео, проверка заданий, роли для учеников, кураторов и админа, оплата и аналитика.</p>
-<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" data-go="login">Попробовать демо</button><a class="btn g" href="#roles">Посмотреть роли</a></div>
-<div class="shot"><div class="bar"><i></i><i></i><i></i></div><svg viewBox="0 0 1100 420" style="display:block;width:100%"><rect width="1100" height="420" fill="#F5F6FA"/><rect width="210" height="420" fill="#0F1222"/>
-<g fill="#262B44"><rect x="16" y="70" width="178" height="34" rx="8"/></g><g fill="#3A3F58"><rect x="30" y="80" width="90" height="12" rx="6"/><rect x="30" y="126" width="110" height="10" rx="5"/><rect x="30" y="166" width="80" height="10" rx="5"/><rect x="30" y="206" width="100" height="10" rx="5"/></g>
-<rect x="240" y="30" width="260" height="22" rx="8" fill="#0F1222"/><g fill="#fff" stroke="#E6E8EF"><rect x="240" y="80" width="190" height="90" rx="14"/><rect x="446" y="80" width="190" height="90" rx="14"/><rect x="652" y="80" width="190" height="90" rx="14"/><rect x="858" y="80" width="210" height="90" rx="14"/><rect x="240" y="190" width="520" height="200" rx="14"/><rect x="780" y="190" width="288" height="200" rx="14"/></g>
-<g fill="#5B5BF7"><rect x="260" y="130" width="80" height="18" rx="6"/><rect x="466" y="130" width="60" height="18" rx="6"/><rect x="672" y="130" width="90" height="18" rx="6"/><rect x="878" y="130" width="70" height="18" rx="6"/></g>
+<div class="pl" aria-hidden="true"><div class="pl-in"><svg viewBox="0 0 150 60"><path id="plp" d="M6 54C40 54 40 6 75 6S110 54 144 54" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><circle id="pld" r="8" fill="#D4F24A" cx="6" cy="54"/></svg><span>A</span><span>→</span><span>Б</span></div></div>
+<div class="k-bar"></div><div class="k-grain"></div>
 
-<g fill="#EEEEFF"><rect x="270" y="300" width="36" height="70" rx="6"/><rect x="320" y="270" width="36" height="100" rx="6"/><rect x="370" y="290" width="36" height="80" rx="6"/><rect x="420" y="240" width="36" height="130" rx="6"/><rect x="470" y="260" width="36" height="110" rx="6"/><rect x="520" y="220" width="36" height="150" rx="6"/><rect x="570" y="250" width="36" height="120" rx="6"/><rect x="620" y="210" width="36" height="160" rx="6"/><rect x="670" y="230" width="36" height="140" rx="6"/></g>
-<g fill="#5B5BF7"><rect x="270" y="330" width="36" height="40" rx="6"/><rect x="320" y="300" width="36" height="70" rx="6"/><rect x="370" y="320" width="36" height="50" rx="6"/><rect x="420" y="280" width="36" height="90" rx="6"/><rect x="470" y="300" width="36" height="70" rx="6"/><rect x="520" y="260" width="36" height="110" rx="6"/><rect x="570" y="290" width="36" height="80" rx="6"/><rect x="620" y="240" width="36" height="130" rx="6"/><rect x="670" y="270" width="36" height="100" rx="6"/></g>
-<g fill="#E6E8EF"><rect x="800" y="215" width="240" height="12" rx="6"/><rect x="800" y="255" width="200" height="12" rx="6"/><rect x="800" y="295" width="220" height="12" rx="6"/><rect x="800" y="335" width="180" height="12" rx="6"/></g><g fill="#12B76A"><rect x="800" y="215" width="170" height="12" rx="6"/><rect x="800" y="255" width="90" height="12" rx="6"/><rect x="800" y="295" width="200" height="12" rx="6"/><rect x="800" y="335" width="60" height="12" rx="6"/></g></svg></div></div>
-<div class="w feat"><div><b>🎬</b><h3>Уроки и модули</h3><p>Видео, конспекты, тесты. Модули открываются по расписанию или после домашки.</p></div><div><b>✅</b><h3>Проверка заданий</h3><p>Кураторы видят очередь работ, ставят оценки и оставляют комментарии.</p></div><div><b>📊</b><h3>Аналитика</h3><p>Выручка, доходимость и активность — без выгрузок в Excel.</p></div></div>
-<div class="w"><h2 style="font-size:36px;margin-bottom:20px">Для кого платформа</h2></div>
-<div class="w who"><figure><img src="img/p0.webp" alt="Автор курса за ноутбуком" loading="lazy"><figcaption><b>Авторы курсов</b><span>Запускаете поток за вечер — без Тильды, Геткурса и таблиц</span></figcaption></figure><figure><img src="img/p9.webp" alt="Преподаватель у доски" loading="lazy"><figcaption><b>Языковые школы</b><span>Группы, расписание, проверка домашек</span></figcaption></figure><figure><img src="img/p2.webp" alt="Ученик за ноутбуком" loading="lazy"><figcaption><b>Корпоративное обучение</b><span>Онбординг и аттестация сотрудников</span></figcaption></figure></div>
-<div class="w" id="roles"><h2 style="font-size:36px;margin-bottom:20px">Войдите в демо под любой ролью</h2></div>
-<div class="w roles"><button class="role" data-role="student"><span class="av" style="background:var(--pr2)">🎓</span><h3>Ученик</h3><p>Курсы, прогресс, урок с видео и отправка домашнего задания.</p><span>Войти как ученик →</span></button>
-<button class="role" data-role="teacher"><span class="av" style="background:var(--gr2)">🧑‍🏫</span><h3>Преподаватель</h3><p>Очередь работ на проверку, оценки и комментарии.</p><span>Войти как преподаватель →</span></button>
-<button class="role" data-role="admin"><span class="av" style="background:var(--or2)">⚙️</span><h3>Администратор</h3><p>Выручка, ученики, курсы и управление доступами.</p><span>Войти как админ →</span></button></div>
-<footer><div class="w"><span>© 2026 Akademia — платформа онлайн-школы</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
-</div>
+<header class="hd" id="hd">
+ <a class="logo" href="#top"><i>A</i>Akademia</a>
+ <nav><a href="#flow">Как это работает</a><a href="#roles">Роли</a><a href="#feat">Возможности</a><a href="#calc">Экономия</a></nav>
+ <a class="btn" href="app.html" data-mag>Войти в демо</a>
+</header>
 
-<!-- ЛОГИН -->
-<div id="login" class="login hide"><form class="lc" id="lf" novalidate><a class="logo" href="#" data-go="land"><i>A</i>Akademia</a><h2 style="font-size:26px">Вход в кабинет</h2>
-<input id="le" placeholder="E-mail" autocomplete="username"><input id="lp" type="password" placeholder="Пароль" autocomplete="current-password"><div class="er" id="ler"></div><button class="btn">Войти</button>
-<p class="mut">Демо-доступы (пароль <b>demo</b>):</p><div class="chips"><button type="button" data-fill="student@akademia.demo">Ученик</button><button type="button" data-fill="teacher@akademia.demo">Преподаватель</button><button type="button" data-fill="admin@akademia.demo">Админ</button></div>
-<button type="button" class="btn g s" data-go="land">← На главную</button></form></div>
+<main id="top">
+<section class="hero w">
+ <div>
+  <p class="ey">Платформа для онлайн-школы</p>
+  <h1 data-split data-manual>Школа, где <em>всё связано</em></h1>
+  <p class="ld">Ученик сдаёт домашку — преподаватель сразу видит её в очереди — админ видит, как растёт доходимость. Одна платформа вместо пяти сервисов и таблиц.</p>
+  <div class="h-b"><a class="btn" href="app.html" data-mag>Открыть демо-кабинет</a><a class="btn o" href="#flow" data-mag>Как это работает</a></div>
+  <div class="h-n"><div><b data-count="1284">0</b><span>учеников в демо-школе</span></div><div><b><em style="font-style:normal" data-count="68">0</em>%</b><span>доходимость курсов</span></div><div><b>24 ч</b><span>на проверку ДЗ</span></div></div>
+ </div>
+ <div class="h-v" id="hv">
+  <div class="uc c1" data-d="1.2"><div class="cv" style="background-image:url(img/p3.webp)"><span>Сербский с нуля</span></div><div class="bd"><small>Урок 4 из 6 · Мария Илић</small><div class="pbar"><i style="width:62%"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mut)"><span>3 урока пройдено</span><b style="font-size:13px;color:var(--ink)">62%</b></div></div></div>
+  <div class="uc c2" data-d=".7"><small>Проверка · Ирина К.</small><b>ДЗ принято</b><div class="gr"><i>1</i><i>2</i><i>3</i><i>4</i><i class="on">5</i></div></div>
+  <div class="uc c3" data-d="1"><small>Выручка, декабрь</small><b>€ 18 420</b> <span style="font:500 12px 'IBM Plex Mono';color:var(--gr)">▲ 12%</span><div class="ch"><i style="height:38%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:70%"></i><i style="height:84%"></i><i style="height:100%"></i></div></div>
+  <div class="uc c4" data-d="1.5"><div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#ECEAFF" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#5B4BFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="52"/></svg><b>68%</b></div><div><small>Доходимость</small><div class="av" style="margin-top:6px"><i style="background:#5B4BFF">ИК</i><i style="background:#19B36B">ПД</i><i style="background:#F59E0B">ЕМ</i><i style="background:#13121F">+9</i></div></div></div>
+  <div class="uc c5" data-d=".5"><i>✓</i><p>Урок засчитан<br><small>открыт «Магазин и кафе»</small></p></div>
+ </div>
+</section>
 
-<!-- ПРИЛОЖЕНИЕ -->
-<div id="app" class="hide"><div class="mbar"><button class="btn g s" id="mb">☰</button><a class="logo"><i>A</i>Akademia</a><span></span></div>
-<div class="app"><aside class="sb" id="sb"><a class="logo"><i>A</i>Akademia</a><nav id="nav" style="display:grid;gap:4px"></nav><div class="me" id="me"></div></aside><main class="main" id="main"></main></div></div>
-<div class="demo hide" id="demo">Демо-режим: данные вымышленные и не сохраняются</div>
-<div class="toast" id="toast"></div>
-<script>
-const $=id=>document.getElementById(id);
-function toast(t){$('toast').textContent=t;$('toast').classList.add('op');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('op'),2400)}
-function show(v){['land','login','app'].forEach(x=>$(x).classList.toggle('hide',x!==v));$('demo').classList.toggle('hide',v!=='app');scrollTo(0,0)}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();show(g.dataset.go)}const r=e.target.closest('[data-role]');if(r)login(r.dataset.role)});
-document.querySelectorAll('[data-fill]').forEach(b=>b.onclick=()=>{$('le').value=b.dataset.fill;$('lp').value='demo';$('ler').textContent=''});
-$('lf').onsubmit=e=>{e.preventDefault();const m=$('le').value.trim().toLowerCase(),r={'student@akademia.demo':'student','teacher@akademia.demo':'teacher','admin@akademia.demo':'admin'}[m];
- if(!r||$('lp').value!=='demo'){$('ler').textContent='Неверный e-mail или пароль. Используйте демо-доступ ниже.';return}login(r)};
-/* данные */
-const COURSES=[{id:0,n:'Сербский с нуля',c:'#5B5BF7,#9B6BFF',m:['Алфавит: кириллица и латиница','Приветствия и знакомство','Падежи: введение','Глаголы бити и имати','Магазин и кафе','Итоговый тест'],done:3,t:'Мария Илић'},
- {id:1,n:'Frontend-разработка',c:'#0BA5EC,#12B76A',m:['HTML-структура','CSS Grid и Flexbox','JavaScript: основы','DOM и события','Проект: лендинг'],done:1,t:'Никола Петровић'},
- {id:2,n:'Финансы для фрилансера',c:'#F79009,#F04438',m:['Налоги предузетника','Паушал или книги','Банк и валюта','Подушка безопасности'],done:4,t:'Ана Ђорђевић'}];
-const SUB=[{s:'Ирина К.',col:'#5B5BF7',c:0,l:'Глаголы бити и имати',txt:'Ја сам Ирина. Имам један брат и две сестре. Ми смо из Москве, али сада живимо у Београду.',st:'new',d:'сегодня, 10:12'},
- {s:'Павел Д.',col:'#12B76A',c:1,l:'CSS Grid и Flexbox',txt:'Сделал сетку карточек на grid-template-columns: repeat(auto-fill,minmax(240px,1fr)). Ссылка на CodePen в приложении.',st:'new',d:'сегодня, 09:40'},
- {s:'Елена М.',col:'#F79009',c:0,l:'Падежи: введение',txt:'Видим Београд. Идем у школу. Живим у стану са мачком.',st:'new',d:'вчера, 21:05'},
- {s:'Артём Л.',col:'#F04438',c:1,l:'HTML-структура',txt:'Сверстал страницу резюме: header, main с секциями, footer. Проверил валидатором.',st:'ok',g:5,d:'вчера, 18:30'}];
-const USERS=[['Ирина Ковалёва','Ученик','Сербский с нуля',62,'активен'],['Павел Дмитриев','Ученик','Frontend',24,'активен'],['Елена Морозова','Ученик','Сербский с нуля',48,'активен'],['Артём Лебедев','Ученик','Frontend',30,'пауза'],['Мария Илић','Преподаватель','Сербский с нуля',null,'активен'],['Никола Петровић','Преподаватель','Frontend',null,'активен'],['Ольга Смирнова','Ученик','Финансы',100,'выпускник'],['Даниил Орлов','Ученик','Финансы',75,'активен']];
-let role,page,cur={c:0,l:3,play:false,t:0},sel=0;
-const ME={student:['Ирина Ковалёва','Ученик','#5B5BF7'],teacher:['Мария Илић','Преподаватель','#12B76A'],admin:['Админ школы','Администратор','#F79009']};
-const NAV={student:[['dash','🏠','Главная'],['lesson','🎬','Текущий урок'],['hw','📝','Домашние задания'],['cert','🏆','Сертификаты']],teacher:[['check','✅','Проверка работ'],['groups','👥','Мои группы'],['sched','📅','Расписание']],admin:[['stats','📊','Аналитика'],['users','👤','Пользователи'],['courses','📚','Курсы']]};
-function login(r){role=r;show('app');const [n,rl,c]=ME[r];$('me').innerHTML=`<i style="background:${c}">${n.split(' ').map(x=>x[0]).join('')}</i><div style="min-width:0"><div style="color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n}</div><small>${rl}</small></div><button title="Выйти" id="lo">⎋</button>`;
- $('lo').onclick=()=>{show('land');toast('Вы вышли из демо-кабинета')};go(NAV[r][0][0]);toast('Вход выполнен: '+rl.toLowerCase())}
-function nav(){$('nav').innerHTML=NAV[role].map(([k,i,t])=>`<a data-p="${k}" class="${k===page?'on':''}">${i} ${t}${k==='check'?`<b>${SUB.filter(s=>s.st==='new').length||''}</b>`:''}${k==='hw'?`<b>1</b>`:''}</a>`).join('')}
-$('nav').onclick=e=>{const a=e.target.closest('[data-p]');if(a){go(a.dataset.p);$('sb').classList.remove('op')}};$('mb').onclick=()=>$('sb').classList.toggle('op');
-function go(p){page=p;nav();const M=$('main');clearInterval(go.iv);R[p](M);scrollTo(0,0)}
-const hdr=(h,p,r='')=>`<div class="top"><div><h1>${h}</h1><p>${p}</p></div>${r}</div>`;
-const pct=c=>Math.round(c.done/c.m.length*100);
-const R={
-dash(M){M.innerHTML=hdr('Привет, Ирина 👋','Вы занимаетесь 12 дней подряд — так держать!',`<button class="btn" data-l="0">Продолжить урок →</button>`)+
- `<div class="g4"><div class="card kpi"><small>Пройдено уроков</small><b>${COURSES.reduce((a,c)=>a+c.done,0)}</b><span class="up">+3 за неделю</span></div><div class="card kpi"><small>Средний балл</small><b>4,7</b><span class="up">+0,2</span></div><div class="card kpi"><small>Серия</small><b>12 дн. 🔥</b><span class="mut">рекорд 15</span></div><div class="card kpi"><small>Сертификаты</small><b>1</b><span class="mut">Финансы</span></div></div>
- <h3 style="margin:28px 0 14px">Мои курсы</h3><div class="g3">${COURSES.map(c=>`<div class="card course" data-l="${c.id}"><div class="cv" style="background:linear-gradient(135deg,${c.c.split(',').map(x=>x+'D9').join(',')}),url(img/${['p3','p27','p28'][c.id]}.webp) center/cover">${c.n}</div><div class="mut">Преподаватель: ${c.t}</div><div class="pb"><i style="width:${pct(c)}%"></i></div><div style="display:flex;justify-content:space-between" class="mut"><span>${c.done} из ${c.m.length} уроков</span><b style="color:var(--ink)">${pct(c)}%</b></div></div>`).join('')}</div>
- <div class="g2" style="margin-top:16px"><div class="card"><h3 style="font-size:17px;margin-bottom:6px">Ближайшее</h3><div class="list"><div class="li"><span class="tag t-p">Вебинар</span><span>Разговорный клуб: «В кафе»</span><span class="mut" style="margin-left:auto">чт, 19:00</span></div><div class="li"><span class="tag t-w">Дедлайн</span><span>ДЗ «Глаголы бити и имати»</span><span class="mut" style="margin-left:auto">через 2 дня</span></div><div class="li"><span class="tag t-ok">Новое</span><span>Открылся урок «Магазин и кафе»</span><span class="mut" style="margin-left:auto">сегодня</span></div></div></div>
- <div class="card"><h3 style="font-size:17px;margin-bottom:10px">Активность</h3><div style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px">${[...Array(28)].map((_,i)=>`<i style="aspect-ratio:1;border-radius:4px;background:${['#E6E8EF','#C7C7FF','#8F8FFB','#5B5BF7'][(i*7+3)%11%4]}"></i>`).join('')}</div><p class="mut" style="margin-top:10px">Последние 4 недели</p></div></div>`;
- M.querySelectorAll('[data-l]').forEach(el=>el.onclick=()=>{cur.c=+el.dataset.l;cur.l=Math.min(COURSES[cur.c].done,COURSES[cur.c].m.length-1);go('lesson')})},
-lesson(M){const c=COURSES[cur.c],l=c.m[cur.l];cur.t=0;cur.play=false;
- M.innerHTML=hdr(l,`${c.n} · урок ${cur.l+1} из ${c.m.length}`,`<button class="btn g s" data-p="dash">← К курсам</button>`)+`<div class="les"><div style="display:grid;gap:16px"><div class="vid" id="vid" style="background:linear-gradient(135deg,rgba(27,31,59,.82),rgba(59,44,122,.6)),url(img/${['p9','p21','p30'][cur.c]}.webp) center/cover"><div class="sl">${l}</div><button class="pl" id="pl" aria-label="Воспроизвести">▶</button><div class="ctl"><span id="vt" style="font-size:13px">0:00 / 12:40</span><div class="tl" id="tl"><i id="tf"></i></div><span style="font-size:13px">1×</span></div></div>
- <div class="card"><div style="display:flex;gap:16px;border-bottom:1px solid var(--ln);margin-bottom:14px" id="ltabs"><b style="padding-bottom:10px;border-bottom:2px solid var(--ink);cursor:pointer" data-t="0">Конспект</b><b style="padding-bottom:10px;color:var(--mut);cursor:pointer" data-t="1">Материалы</b></div><div id="ltc"><p style="color:#3A3F55">В этом уроке разбираем тему «${l}». Посмотрите видео, затем выполните задание ниже — куратор проверит его в течение 24 часов.</p></div></div>
- <div class="card hw"><h3 style="font-size:17px">Домашнее задание</h3><p class="mut" style="margin-top:4px">Напишите 3–5 предложений по теме урока.</p><textarea rows="4" id="hwt" placeholder="Ваш ответ…"></textarea><div class="drop" id="drop">📎 Перетащите файл или нажмите, чтобы прикрепить</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap"><span class="mut" id="hws">Не отправлено</span><button class="btn" id="hwb">Отправить на проверку</button></div></div></div>
- <div class="card"><h3 style="font-size:17px;margin-bottom:10px">Программа курса</h3><div class="pb" style="margin-bottom:14px"><i style="width:${pct(c)}%"></i></div><div class="mods">${c.m.map((m,i)=>`<button data-i="${i}" class="${i===cur.l?'on':''} ${i<c.done?'dd':''}" ${i>c.done?'disabled':''}><i>${i<c.done?'✓':i>c.done?'🔒':i+1}</i>${m}</button>`).join('')}</div></div></div>`;
- M.querySelector('.mods').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){cur.l=+b.dataset.i;go('lesson')}};
- M.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
- $('ltabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;$('ltabs').querySelectorAll('b').forEach(x=>{x.style.borderBottom=x===b?'2px solid var(--ink)':'0';x.style.color=x===b?'':'var(--mut)'});$('ltc').innerHTML=b.dataset.t==='1'?'<div class="list"><div class="li">📄 Конспект урока.pdf <span class="mut" style="margin-left:auto">240 КБ</span></div><div class="li">🎧 Аудио для тренировки.mp3 <span class="mut" style="margin-left:auto">3,1 МБ</span></div></div>':`<p style="color:#3A3F55">В этом уроке разбираем тему «${l}». Посмотрите видео, затем выполните задание ниже.</p>`};
- const D=760,fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
- const upd=()=>{$('tf').style.width=cur.t/D*100+'%';$('vt').textContent=fmt(cur.t)+' / 12:40'};
- $('pl').onclick=()=>{cur.play=!cur.play;$('pl').textContent=cur.play?'❚❚':'▶';clearInterval(go.iv);if(cur.play)go.iv=setInterval(()=>{cur.t=Math.min(D,cur.t+8);upd();if(cur.t>=D){clearInterval(go.iv);cur.play=false;$('pl').textContent='↻';toast('Видео просмотрено ✓')}},100)};
- $('tl').onclick=e=>{const r=$('tl').getBoundingClientRect();cur.t=(e.clientX-r.left)/r.width*D;upd()};
- $('drop').onclick=()=>{$('drop').innerHTML='📎 <b>homework.docx</b> · 18 КБ <span style="color:var(--gr)">✓</span>'};
- $('hwb').onclick=()=>{if($('hwt').value.trim().length<10){$('hwt').style.borderColor='var(--rd)';toast('Напишите хотя бы пару предложений');return}$('hwt').style.borderColor='';
-  $('hws').innerHTML='<span class="tag t-w">На проверке</span>';$('hwb').disabled=true;$('hwb').style.opacity=.5;toast('Задание отправлено куратору');
-  if(cur.l===c.done){c.done++;setTimeout(()=>{toast('🎉 Урок засчитан, открыт следующий');go('lesson')},1600)}}},
-hw(M){M.innerHTML=hdr('Домашние задания','Статусы ваших работ')+`<div class="card"><table><tr><th>Урок</th><th class="hide-s">Курс</th><th>Статус</th><th>Оценка</th></tr>
- <tr><td>Глаголы бити и имати</td><td class="hide-s">Сербский с нуля</td><td><span class="tag t-w">Ждёт отправки</span></td><td>—</td></tr><tr><td>Падежи: введение</td><td class="hide-s">Сербский с нуля</td><td><span class="tag t-ok">Принято</span></td><td><b>5</b></td></tr><tr><td>Приветствия</td><td class="hide-s">Сербский с нуля</td><td><span class="tag t-ok">Принято</span></td><td><b>4</b></td></tr><tr><td>HTML-структура</td><td class="hide-s">Frontend</td><td><span class="tag t-r">На доработку</span></td><td>—</td></tr></table></div>`},
-cert(M){M.innerHTML=hdr('Сертификаты','Выдаются автоматически после итогового теста')+`<div class="card" style="max-width:560px;background:linear-gradient(135deg,#FFF4E5,#fff)"><span class="tag t-w">Финансы для фрилансера</span><h2 style="font-size:30px;margin:16px 0 8px">Сертификат о прохождении</h2><p class="mut">Выдан: Ирина Ковалёва · 14 ноября 2026 · № AK-2026-0412</p><button class="btn" style="margin-top:20px" onclick="toast('PDF сформирован (демо)')">Скачать PDF</button></div>`},
-check(M){const L=SUB;M.innerHTML=hdr('Проверка работ',`В очереди: ${L.filter(s=>s.st==='new').length}`)+`<div class="subm"><div class="card sbl" id="sbl" style="padding:8px">${L.map((s,i)=>`<button data-i="${i}" class="${i===sel?'on':''}"><span class="ava" style="background:${s.col}">${s.s[0]}</span><span style="min-width:0"><b style="display:block">${s.s}</b><span class="mut">${s.l}</span></span><span class="tag ${s.st==='new'?'t-w':s.st==='ok'?'t-ok':'t-r'}" style="margin-left:auto">${s.st==='new'?'новая':s.st==='ok'?s.g:'доработка'}</span></button>`).join('')}</div><div class="card" id="sv"></div></div>`;
- const sv=()=>{const s=L[sel];let g=s.g||0;$('sv').innerHTML=`<div style="display:flex;align-items:center;gap:12px"><span class="ava" style="background:${s.col}">${s.s[0]}</span><div><b>${s.s}</b><div class="mut">${COURSES[s.c].n} · ${s.l} · ${s.d}</div></div></div>
-  <div style="background:var(--bg);border-radius:12px;padding:16px;margin:16px 0;font-size:15px">${s.txt}</div><p class="mut" style="margin-bottom:8px">Оценка</p><div class="rate" id="rt">${[1,2,3,4,5].map(n=>`<button class="${n===g?'on':''}">${n}</button>`).join('')}</div>
-  <textarea id="cm" rows="3" placeholder="Комментарий для ученика" style="width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:12px;font:500 14px Manrope;margin:14px 0;outline:none">${s.cm||''}</textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ok" id="ac">Принять</button><button class="btn g" id="rj">На доработку</button></div>`;
-  $('rt').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=+b.textContent;$('rt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-  const fin=st=>{if(st==='ok'&&!g){toast('Поставьте оценку');return}s.st=st;s.g=g;s.cm=$('cm').value;toast(st==='ok'?`Работа принята, оценка ${g}. Ученик получил уведомление`:'Отправлено на доработку');const nx=L.findIndex(x=>x.st==='new');if(nx>=0)sel=nx;go('check')};
-  $('ac').onclick=()=>fin('ok');$('rj').onclick=()=>fin('re')};
- $('sbl').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;$('sbl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sv()};sv()},
-groups(M){M.innerHTML=hdr('Мои группы','Сербский с нуля · поток ноябрь 2026')+`<div class="card"><table><tr><th>Ученик</th><th>Прогресс</th><th class="hide-s">Средний балл</th><th>Последний вход</th></tr>${USERS.filter(u=>u[2]==='Сербский с нуля'&&u[1]==='Ученик').map((u,i)=>`<tr><td><b>${u[0]}</b></td><td style="min-width:120px"><div class="pb"><i style="width:${u[3]}%"></i></div></td><td class="hide-s">${(4.2+i*.3).toFixed(1)}</td><td class="mut">${['сегодня','вчера','3 дня назад'][i%3]}</td></tr>`).join('')}</table></div>`},
-sched(M){const D=['Пн','Вт','Ср','Чт','Пт'];M.innerHTML=hdr('Расписание','Неделя 7–11 декабря')+`<div class="g4" style="grid-template-columns:repeat(5,1fr);overflow-x:auto">${D.map((d,i)=>`<div class="card" style="min-width:140px"><b>${d}</b><div style="display:grid;gap:8px;margin-top:10px">${i%2?'<span class="tag t-p" style="border-radius:10px;padding:8px">19:00 Разговорный клуб</span>':'<span class="tag t-ok" style="border-radius:10px;padding:8px">18:00 Вебинар</span>'}${i===3?'<span class="tag t-w" style="border-radius:10px;padding:8px">Проверка ДЗ</span>':''}</div></div>`).join('')}</div>`},
-stats(M){const MO=['Июл','Авг','Сен','Окт','Ноя','Дек'],V=[[420,310],[520,380],[690,540],[760,600],[910,720],[980,770]];
- M.innerHTML=hdr('Аналитика','Данные за последние 6 месяцев',`<select class="tsearch" style="min-width:0" id="per"><option>6 месяцев</option><option>3 месяца</option></select>`)+
- `<div class="g4"><div class="card kpi"><small>Выручка, декабрь</small><b>€ 18 420</b><span class="up">▲ 12%</span></div><div class="card kpi"><small>Активных учеников</small><b>1 284</b><span class="up">▲ 86</span></div><div class="card kpi"><small>Доходимость</small><b>68%</b><span class="up">▲ 4 п.п.</span></div><div class="card kpi"><small>Возвраты</small><b>1,8%</b><span class="dn">▲ 0,3</span></div></div>
- <div class="g2" style="margin-top:16px"><div class="card"><div style="display:flex;justify-content:space-between"><h3 style="font-size:17px">Ученики: новые и оплатившие</h3><span class="mut">■ оплаты</span></div><div class="chart" id="ch">${MO.map((m,i)=>`<div><i style="height:0" data-h="${V[i][0]/10}"><b style="height:${V[i][1]/V[i][0]*100}%"></b></i><span>${m}</span></div>`).join('')}</div></div>
- <div class="card"><h3 style="font-size:17px;margin-bottom:12px">Продажи по курсам</h3>${COURSES.map((c,i)=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${c.n}</span><b>${[54,31,15][i]}%</b></div><div class="pb"><i style="width:${[54,31,15][i]}%;background:linear-gradient(90deg,${c.c})"></i></div></div>`).join('')}</div></div>`;
- requestAnimationFrame(()=>M.querySelectorAll('#ch i').forEach(i=>i.style.height=i.dataset.h+'%'));$('per').onchange=()=>toast('Период изменён (демо)')},
-users(M){const draw=q=>USERS.filter(u=>(u[0]+u[2]).toLowerCase().includes(q)).map((u,i)=>`<tr><td><b>${u[0]}</b></td><td class="hide-s">${u[1]}</td><td>${u[2]}</td><td><span class="tag ${u[4]==='активен'?'t-ok':u[4]==='пауза'?'t-w':'t-p'}">${u[4]}</span></td><td><button class="btn g s" data-u="${USERS.indexOf(u)}">${u[4]==='пауза'?'Вернуть':'Доступ'}</button></td></tr>`).join('');
- M.innerHTML=hdr('Пользователи',USERS.length+' человек',`<input class="tsearch" id="us" placeholder="Поиск по имени или курсу">`)+`<div class="card" style="overflow-x:auto"><table><thead><tr><th>Имя</th><th class="hide-s">Роль</th><th>Курс</th><th>Статус</th><th></th></tr></thead><tbody id="ut">${draw('')}</tbody></table></div>`;
- $('us').oninput=e=>$('ut').innerHTML=draw(e.target.value.toLowerCase());
- $('ut').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=USERS[+b.dataset.u];u[4]=u[4]==='пауза'?'активен':'пауза';$('ut').innerHTML=draw($('us').value.toLowerCase());toast(u[0]+': доступ '+(u[4]==='пауза'?'приостановлен':'восстановлен'))}},
-courses(M){M.innerHTML=hdr('Курсы','Управление программами',`<button class="btn" onclick="toast('Конструктор курса откроется здесь (демо)')">+ Новый курс</button>`)+`<div class="g3">${COURSES.map((c,i)=>`<div class="card course"><div class="cv" style="background:linear-gradient(135deg,${c.c.split(',').map(x=>x+'D9').join(',')}),url(img/${['p3','p27','p28'][c.id]}.webp) center/cover">${c.n}</div><div class="mut">${c.m.length} уроков · ${[640,410,234][i]} учеников</div><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag t-ok">Опубликован</span><b>€ ${[149,290,79][i]}</b></div></div>`).join('')}</div>`}};
-</script>
+<div class="mq" data-marquee data-speed="40"><div class="mq-t"><div>Сербский с нуля<i></i>Frontend-разработка<i></i>Финансы для фрилансера<i></i>Английский для IT<i></i>Гитара за 30 дней<i></i>Йога дома<i></i></div><div aria-hidden="true">Сербский с нуля<i></i>Frontend-разработка<i></i>Финансы для фрилансера<i></i>Английский для IT<i></i>Гитара за 30 дней<i></i>Йога дома<i></i></div></div></div>
+
+<section class="fl" id="flow">
+ <div class="fl-in">
+  <div class="fl-t">
+   <h2>Одна домашка — <em>три кабинета</em></h2>
+   <div class="fl-c" id="flc"><small>Шаг 1 из 5 · ученик</small><p>Ирина пишет ответ на задание прямо под видеоуроком.</p><div class="fl-st" id="flst"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <div class="fl-p" id="flp">
+   <div class="pn" id="pS">
+    <div class="pn-h"><i style="background:#5B4BFF">ИК</i><div><b>Ирина Ковалёва</b><small>Ученик</small></div><span class="bdg">Урок 4</span></div>
+    <div class="box"><div class="lbl">Домашнее задание · Глаголы бити и имати</div><div class="ta" id="ta"><span id="tat"></span><span class="cur"></span></div></div>
+    <div class="sb" id="sbS">Отправить на проверку</div>
+    <div class="st-r"><div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#33314C" stroke-width="8"/><circle id="rgS" cx="32" cy="32" r="26" fill="none" stroke="#D4F24A" stroke-width="8" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="81.7"/></svg><b id="rgT">50%</b></div><div style="font-size:13px;color:#C9C6DA">Курс «Сербский с нуля»<br><span id="stS" style="color:#8E8BA6">3 из 6 уроков</span></div></div>
+    <div class="mods" id="mdS"><div class="dn"><i>✓</i>Падежи: введение</div><div class="cu" id="m4"><i>4</i>Глаголы бити и имати</div><div class="lk" id="m5"><i>🔒</i>Магазин и кафе</div></div>
+   </div>
+   <div class="pn" id="pT">
+    <div class="pn-h"><i style="background:#19B36B">МИ</i><div><b>Мария Илић</b><small>Преподаватель</small></div><span class="bdg" id="qn">В очереди: 2</span></div>
+    <div class="q" id="qT"><div class="nw" id="qI" style="opacity:0"><i style="background:#5B4BFF">И</i>Ирина К. · Глаголы бити…<span id="qIs">новая</span></div><div><i style="background:#F59E0B">Е</i>Елена М. · Падежи<span>новая</span></div><div><i style="background:#19B36B">П</i>Павел Д. · CSS Grid<span>новая</span></div></div>
+    <div class="box"><div class="lbl">Оценка</div><div class="stars" id="stT"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></div>
+    <div class="box"><div class="lbl">Комментарий</div><div class="ta" style="min-height:44px"><span id="cmt"></span></div></div>
+    <div class="sb" id="sbT" style="background:#2E2C45">Принять работу</div>
+   </div>
+   <div class="pn" id="pA">
+    <div class="pn-h"><i style="background:#F59E0B">АШ</i><div><b>Админ школы</b><small>Администратор</small></div><span class="bdg">Декабрь</span></div>
+    <div class="kp"><div><small>Доходимость</small><b id="kA1">68%</b><em id="kA1d">▲ 4 п.п.</em></div><div><small>Проверено ДЗ</small><b id="kA2">412</b><em>за месяц</em></div><div><small>Ср. время проверки</small><b id="kA3">9 ч</b><em>норма 24 ч</em></div><div><small>Выручка</small><b>€ 18 420</b><em>▲ 12%</em></div></div>
+    <div class="box"><div class="lbl">Завершённые уроки по дням</div><div class="bars" id="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:58%"></i><i id="bL" class="on" style="height:30%"></i></div></div>
+    <div class="box"><div class="lbl">Лента</div><div class="feed" id="feed"><div>Павел Д. купил «Frontend-разработку»</div><div>Елена М. отправила ДЗ</div></div></div>
+   </div>
+   <div class="pk" id="pk"><b>ДЗ · Ирина К.</b>Глаголы бити и имати</div>
+  </div>
+ </div>
+</section>
+
+<section class="rl w" id="roles">
+ <div class="sh"><div><p class="ey">Демо работает по-настоящему</p><h2 data-split>Войдите под любой ролью</h2></div><p data-up>Отправьте домашку как ученик, переключитесь на преподавателя — работа уже в очереди. Данные хранятся только в вашем браузере.</p></div>
+ <div class="rl-g">
+  <a class="ro" href="app.html?r=student" data-tilt><span class="ic" style="background:#ECEAFF"><svg viewBox="0 0 32 32" fill="none" stroke="#5B4BFF" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12l13-6 13 6-13 6z"/><path d="M8 15v7c4 3 12 3 16 0v-7"/></svg></span><h3>Ученик</h3><ul><li>Курсы с прогрессом и серией занятий</li><li>Видеоурок, конспект, материалы</li><li>Сдача домашки и статус проверки</li><li>Сертификат после итогового теста</li></ul><div class="go"><span>Войти как ученик</span><i>→</i></div><span class="pw">student@akademia.demo · demo</span></a>
+  <a class="ro" href="app.html?r=teacher" data-tilt><span class="ic" style="background:#E4F7ED"><svg viewBox="0 0 32 32" fill="none" stroke="#19B36B" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="5" width="22" height="22" rx="5"/><path d="M10 16l4 4 8-9"/></svg></span><h3>Преподаватель</h3><ul><li>Очередь работ на проверку</li><li>Оценка и комментарий в один клик</li><li>Группы и прогресс учеников</li><li>Расписание вебинаров</li></ul><div class="go"><span>Войти как преподаватель</span><i>→</i></div><span class="pw">teacher@akademia.demo · demo</span></a>
+  <a class="ro" href="app.html?r=admin" data-tilt><span class="ic" style="background:#FFF3DC"><svg viewBox="0 0 32 32" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"><path d="M5 27V15M12 27V9M19 27V18M26 27V5"/></svg></span><h3>Администратор</h3><ul><li>Выручка, доходимость, возвраты</li><li>Ученики и доступы</li><li>Курсы, цены и потоки</li><li>Всё без выгрузок в Excel</li></ul><div class="go"><span>Войти как админ</span><i>→</i></div><span class="pw">admin@akademia.demo · demo</span></a>
+ </div>
+</section>
+
+<section class="w" id="feat">
+ <div class="sh"><div><p class="ey">Возможности</p><h2 data-split>Всё, что нужно школе</h2></div></div>
+ <div class="ft-g" data-stagger=".08">
+  <div class="fb"><h3>Уроки открываются по расписанию</h3><p>Модули открываются по дате или после сданной домашки — ученики не перепрыгивают через темы и не выгорают.</p><div class="vis drip"><div><b>Неделя 1</b><small>✓ пройдено</small></div><div><b>Неделя 2</b><small>✓ пройдено</small></div><div class="op"><b>Неделя 3</b><small>открыта сегодня</small></div><div class="lk"><b>Неделя 4</b><small>🔒 через 7 дней</small></div><div class="lk"><b>Итог</b><small>🔒 после ДЗ</small></div></div></div>
+  <div class="fb dk"><h3>Сертификаты сами</h3><p>PDF с номером выдаётся после итогового теста.</p><div class="vis cert"><small>№ AK-2026-0412</small><b>Финансы для фрилансера</b><small>Ирина Ковалёва · 14.11.2026</small></div></div>
+  <div class="fb vi"><h3>Уведомления в Viber и Telegram</h3><p>Ученик узнаёт об оценке сразу, а не через неделю.</p><div class="vis msg"><div>Мария Илић проверила ДЗ: 5 ★</div><div>Спасибо! 🙌</div></div></div>
+  <div class="fb"><h3>Оплата и рассрочка</h3><p>Карты Сербии и мира, счёт для компаний, оплата частями.</p><div class="vis pay"><span>Visa</span><span>Mastercard</span><span>Dina</span><span>IPS QR</span><span>Счёт</span></div></div>
+  <div class="fb"><h3>Аналитика без Excel</h3><p>Где ученики бросают курс — видно по каждому уроку.</p><div class="vis bars" style="height:80px"><i style="height:100%;background:#5B4BFF"></i><i style="height:86%;background:#5B4BFF"></i><i style="height:74%;background:#5B4BFF"></i><i style="height:41%;background:#FF6B4A"></i><i style="height:38%;background:#ECEAFF"></i><i style="height:35%;background:#ECEAFF"></i></div></div>
+ </div>
+</section>
+
+<section class="calc w" id="calc">
+ <div class="sh"><div><p class="ey">Калькулятор</p><h2 data-split>Сколько стоят пять сервисов</h2></div><p data-up>Отметьте, чем пользуется школа сейчас. Цены — средние по рынку, оценка ориентировочная.</p></div>
+ <div class="cl-g">
+  <div class="cl-in">
+   <label><span>Учеников в месяц <b id="cnV">300</b></span><input type="range" id="cn" min="50" max="3000" step="50" value="300"></label>
+   <div class="svc" id="svc">
+    <label><input type="checkbox" data-p="29" data-k="0" checked>Конструктор сайта<em>€29</em></label>
+    <label><input type="checkbox" data-p="99" data-k=".12" checked>Платформа курсов<em>€99 + за учеников</em></label>
+    <label><input type="checkbox" data-p="39" data-k=".03" checked>CRM и заявки<em>€39</em></label>
+    <label><input type="checkbox" data-p="25" data-k=".04" checked>Рассылки<em>€25</em></label>
+    <label><input type="checkbox" data-p="19" data-k=".05" checked>Видеохостинг<em>€19</em></label>
+   </div>
+  </div>
+  <div class="cl-out">
+   <small>В месяц</small>
+   <div class="cmpb"><div><span>Пять сервисов<b id="oA">€ 0</b></span><i><u id="bA"></u></i></div><div><span>Своя платформа Akademia (хостинг и поддержка)<b id="oB">€ 0</b></span><i><u id="bB"></u></i></div></div>
+   <div class="sav"><small>Экономия за 2 года</small><b id="sv">€ 0</b><p>Плюс данные учеников остаются у вас, а не в чужом сервисе.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="qt w">
+ <figure data-img><img src="img/p27.webp" alt="Преподаватель работает за ноутбуком с тетрадью" data-parallax=".06"></figure>
+ <div><p class="ey" style="margin-bottom:24px">Школа сербского языка</p><blockquote data-scrub-words>Раньше домашки приходили в Телеграм, оценки жили в таблице, а ученики терялись на втором уроке. Теперь <em>доходимость 68%</em>, и я проверяю работы за вечер.</blockquote><cite><b>Мария Илић</b> · основательница школы «Реч», 640 учеников</cite></div>
+</section>
+
+<section class="cta" id="cta">
+ <div class="w">
+  <h2 data-split>Попробуйте за минуту</h2>
+  <p>Пароль везде один — demo. Ничего не нужно устанавливать.</p>
+  <div class="cta-b"><a class="btn li" href="app.html?r=student" data-mag>Я ученик</a><a class="btn" href="app.html?r=teacher" data-mag>Я преподаватель</a><a class="btn" href="app.html?r=admin" data-mag>Я админ</a></div>
+  <div class="big" aria-hidden="true">Akademia</div>
+  <div class="ft"><span>© 2026 Akademia — платформа онлайн-школы</span><span>Демо-проект студии noise. Компания вымышленная.</span></div>
+ </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script><script src="js/kit.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

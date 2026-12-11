@@ -1,0 +1,143 @@
+/* AKADEMIA — кабинет */
+body.cab{background:var(--bg)}
+.hide{display:none!important}
+/* вход */
+.lg{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.lg-f{padding:40px 7vw;display:flex;flex-direction:column;justify-content:center;gap:22px;max-width:640px}
+.lg-f .logo{position:absolute;top:30px;left:7vw}
+.lg-f h1{font-size:clamp(40px,4.6vw,76px)}
+.lg-f p{color:var(--mut)}
+.lg-f form{display:grid;gap:10px}
+.inp{height:56px;border-radius:16px;border:1.5px solid var(--ln);background:#fff;padding:0 18px;font:500 16px Geologica;color:var(--ink);outline:0;width:100%;transition:border-color .3s}
+.inp:focus{border-color:var(--vi)}
+.err{color:var(--rd);font-size:14px;min-height:20px}
+.qr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qr button{border-radius:16px;padding:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ln);text-align:left;transition:box-shadow .3s,transform .4s var(--ease)}
+.qr button:hover{box-shadow:inset 0 0 0 2px var(--vi);transform:translateY(-3px)}
+.qr button b{display:block;font:600 16px Geologica}.qr button small{font:500 11px 'IBM Plex Mono';color:var(--mut)}
+.lg-v{background:var(--ink);position:relative;overflow:hidden;display:grid;place-items:center;color:#fff}
+.lg-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.lg-v::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(91,75,255,.75),rgba(19,18,31,.6))}
+.lg-v blockquote{position:relative;z-index:1;margin:0 10%;font:500 clamp(26px,2.4vw,40px)/1.15 Geologica;letter-spacing:-.035em}
+.lg-v blockquote small{display:block;margin-top:18px;font:500 12px 'IBM Plex Mono';text-transform:uppercase;color:var(--li)}
+.back{font:500 14px Geologica;color:var(--mut)}
+
+/* оболочка */
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+.side{background:var(--ink);color:#C9C6DA;padding:22px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+.side .logo{color:#fff;padding:0 8px}
+.nav{display:grid;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;font:500 15px Geologica;cursor:pointer;transition:background .3s,color .3s;position:relative}
+.nav a svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+.nav a:hover{background:#1E1C30;color:#fff}
+.nav a.on{background:var(--vi);color:#fff}
+.nav a b{margin-left:auto;background:var(--li);color:var(--ink);font:600 12px Geologica;min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;padding:0 6px}
+.sw{margin-top:auto;background:#1E1C30;border-radius:16px;padding:12px;display:grid;gap:8px}
+.sw small{font:500 10.5px 'IBM Plex Mono';text-transform:uppercase;color:#8E8BA6}
+.sw div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.sw button{height:34px;border-radius:10px;font:600 12px Geologica;color:#C9C6DA;background:#26243A;transition:background .3s}
+.sw button.on{background:var(--li);color:var(--ink)}
+.me{display:flex;align-items:center;gap:10px;padding:10px 8px 0;border-top:1px solid #2E2C45}
+.me i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 13px Geologica;color:#fff;font-style:normal;flex:none}
+.me b{color:#fff;font:600 14px Geologica;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me small{font-size:12px}
+.me a{margin-left:auto;color:#8E8BA6;font-size:20px}
+.mn{padding:34px 40px 60px;min-width:0}
+.demo{background:var(--li);color:var(--ink);text-align:center;font:500 13px Geologica;padding:8px;border-radius:12px;margin-bottom:24px}
+.tp{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.tp h1{font-size:clamp(32px,3vw,50px)}
+.tp p{color:var(--mut);margin-top:8px}
+.mb{display:none}
+.card{background:#fff;border-radius:24px;padding:22px;box-shadow:inset 0 0 0 1px var(--ln)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.kpi small{font:500 11px 'IBM Plex Mono';text-transform:uppercase;color:var(--mut)}
+.kpi b{display:block;font:600 34px Geologica;letter-spacing:-.04em;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.up{color:var(--gr);font:500 12px 'IBM Plex Mono'}.dn{color:var(--rd);font:500 12px 'IBM Plex Mono'}.mut{color:var(--mut);font-size:14px}
+.course{cursor:pointer;padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .4s}
+.course:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 2px var(--vi)}
+.course .cv{height:150px;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;padding:16px;color:#fff;font:600 22px Geologica;letter-spacing:-.04em}
+.course .cv::before{content:"";position:absolute;inset:0;background:var(--g);opacity:.85}
+.course .cv span{position:relative}
+.course .bd{padding:16px 18px 18px;display:grid;gap:8px}
+.pb{height:8px;border-radius:8px;background:var(--vi2);overflow:hidden}.pb i{display:block;height:100%;border-radius:8px;background:var(--vi);transition:width 1s var(--ease)}
+.tag{display:inline-flex;align-items:center;font:500 12px 'IBM Plex Mono';border-radius:99px;padding:4px 10px;white-space:nowrap}
+.t-ok{background:var(--gr2);color:#0D7A47}.t-w{background:var(--or2);color:#9A5B00}.t-r{background:#FDE8E8;color:#B42318}.t-p{background:var(--vi2);color:var(--vi)}
+.list{display:grid}.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px}.li:last-child{border:0}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}.heat i{aspect-ratio:1;border-radius:5px}
+.btn.s{height:42px;padding:0 16px;font-size:14px;border-radius:12px}
+.btn.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ln)}.btn.g:hover{color:#fff}
+.btn.ok{background:var(--gr)}
+.btn:disabled{opacity:.45;pointer-events:none}
+/* урок */
+.les{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start}
+.vid{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--ink) center/cover;color:#fff}
+.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(19,18,31,.75),rgba(91,75,255,.45))}
+.vid .ttl{position:absolute;left:24px;top:22px;font:600 clamp(22px,2.4vw,36px)/1.05 Geologica;letter-spacing:-.04em;max-width:70%}
+.vid .pp{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--li);color:var(--ink);font-size:26px;display:grid;place-items:center;transition:transform .4s var(--ease)}
+.vid .pp:hover{transform:scale(1.1)}
+.vid .ctl{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:center;gap:14px;font:500 12px 'IBM Plex Mono'}
+.vid .tl{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.25);cursor:pointer;position:relative}
+.vid .tl i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--li)}
+.vid .chp{position:absolute;top:-4px;width:2px;height:14px;background:#fff;opacity:.6}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--ln);margin-bottom:14px}
+.tabs button{padding-bottom:10px;font:600 15px Geologica;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+textarea.inp{height:auto;padding:14px 16px;resize:vertical;line-height:1.5}
+.drop{border:1.5px dashed var(--ln);border-radius:14px;padding:14px;text-align:center;color:var(--mut);font-size:14px;cursor:pointer;margin-top:10px}
+.drop:hover{border-color:var(--vi);color:var(--vi)}
+.mods{display:grid;gap:6px}
+.mods button{display:flex;gap:10px;align-items:center;text-align:left;padding:11px 12px;border-radius:14px;font-size:14px;background:var(--bg);transition:box-shadow .3s}
+.mods button i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:600 12px Geologica;font-style:normal;background:#fff;flex:none}
+.mods button.dd i{background:var(--gr);color:#fff}
+.mods button.on{box-shadow:inset 0 0 0 2px var(--vi)}
+.mods button:disabled{opacity:.5;cursor:not-allowed}
+/* проверка */
+.subm{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start}
+.sbl{padding:8px!important;display:grid;gap:4px}
+.sbl button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:16px;transition:background .3s}
+.sbl button:hover{background:var(--bg)}.sbl button.on{background:var(--vi2)}
+.ava{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 14px Geologica;flex:none}
+.sbl b{font:600 15px Geologica}
+.ans{background:var(--bg);border-radius:16px;padding:18px;margin:16px 0;font-size:16px;line-height:1.6}
+.rate{display:flex;gap:8px}.rate button{width:52px;height:52px;border-radius:14px;background:var(--bg);font:600 18px Geologica;transition:background .3s,transform .3s}
+.rate button:hover{transform:translateY(-2px)}.rate button.on{background:var(--li)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:500 11px 'IBM Plex Mono';text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--ln)}
+td{padding:14px 12px;border-bottom:1px solid var(--ln)}
+tr:last-child td{border:0}
+.chart{display:flex;align-items:flex-end;gap:14px;height:240px;margin-top:20px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.chart i{width:100%;border-radius:10px 10px 4px 4px;background:var(--vi2);position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.chart i u{display:block;width:100%;background:var(--vi);border-radius:10px 10px 4px 4px}
+.chart span{font:500 11px 'IBM Plex Mono';color:var(--mut)}
+.srch{height:46px;border-radius:14px;border:1.5px solid var(--ln);background:#fff;padding:0 14px;font:500 15px Geologica;outline:0;min-width:260px}
+.srch:focus{border-color:var(--vi)}
+.certc{max-width:620px;background:linear-gradient(135deg,#fff,var(--vi2));border-radius:28px;padding:40px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ln)}
+.certc::after{content:"A";position:absolute;right:-20px;bottom:-60px;font:700 260px/1 Geologica;color:rgba(91,75,255,.08)}
+.certc h2{font-size:38px;margin:18px 0 10px}
+.sch{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.sch .card{min-height:200px}
+.sch .tag{display:block;border-radius:12px;padding:10px;margin-top:8px;white-space:normal}
+.nt{position:fixed;right:20px;top:20px;z-index:80;background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;max-width:340px;box-shadow:0 20px 40px -10px rgba(0,0,0,.35);transform:translateX(130%);transition:transform .6s var(--ease)}
+.nt.op{transform:none}
+.nt i{width:36px;height:36px;border-radius:50%;background:var(--li);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.nt p{font-size:14px;line-height:1.35}.nt p small{color:#A9A6BD;display:block}
+@media (max-width:1100px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.les{grid-template-columns:1fr}.subm{grid-template-columns:1fr}.sch{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto}}
+@media (max-width:900px){
+  .lg{grid-template-columns:1fr}.lg-v{display:none}.lg-f{padding:90px 20px 40px}.lg-f .logo{left:20px}.qr{grid-template-columns:1fr}
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:280px;z-index:70;transform:translateX(-100%);transition:transform .5s var(--ease)}
+  .side.op{transform:none}
+  .mb{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);font-size:20px}
+  .mn{padding:16px 16px 50px}
+  .mtop{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .g4{grid-template-columns:1fr 1fr;gap:10px}.kpi b{font-size:26px}.g3,.g2{grid-template-columns:1fr}
+  .card{padding:16px;border-radius:20px}
+  .hide-s{display:none}
+  .srch{min-width:0;width:100%}
+  .rate button{width:46px;height:46px}
+  .nt{left:12px;right:12px;top:12px;max-width:none}
+}
+@media (min-width:901px){.mtop{display:none}}

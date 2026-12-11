@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akademia — демо-кабинет: ученик, преподаватель, админ</title>
+<meta name="description" content="Демо-кабинет платформы Akademia. Войдите как ученик, преподаватель или администратор — пароль demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%235B4BFF%22/%3E%3Ccircle cx=%2227%22 cy=%2227%22 r=%227%22 fill=%22%23D4F24A%22/%3E%3Cpath d=%22M9 23l7-15 7 15M12 18h8%22 stroke=%22%23fff%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="js/kit.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cab.css">
+</head>
+<body class="cab">
+<section class="lg" id="login">
+ <div class="lg-f">
+  <a class="logo" href="index.html"><i>A</i>Akademia</a>
+  <p class="ey">Демо-кабинет</p>
+  <h1>Вход в кабинет</h1>
+  <p>Выберите роль — или введите демо-доступ вручную. Всё, что вы сделаете, сохранится только в этом браузере.</p>
+  <div class="qr"><button type="button" data-role="student"><b>Ученик</b><small>student@…</small></button><button type="button" data-role="teacher"><b>Преподаватель</b><small>teacher@…</small></button><button type="button" data-role="admin"><b>Админ</b><small>admin@…</small></button></div>
+  <form id="lf"><input class="inp" id="le" type="email" placeholder="E-mail" autocomplete="username" aria-label="E-mail"><input class="inp" id="lp" type="password" placeholder="Пароль" autocomplete="current-password" aria-label="Пароль"><p class="err" id="ler"></p><button class="btn" type="submit">Войти</button></form>
+  <a class="back" href="index.html">← На главную</a>
+ </div>
+ <div class="lg-v"><img src="img/p0.webp" alt=""><blockquote>«Домашки, оценки и прогресс наконец-то живут в одном месте.»<small>Мария Илић · школа «Реч»</small></blockquote></div>
+</section>
+
+<section class="app hide" id="app">
+ <aside class="side" id="sb">
+  <a class="logo" href="index.html"><i>A</i>Akademia</a>
+  <nav class="nav" id="nav"></nav>
+  <div class="sw"><small>Сменить роль — увидите связь</small><div id="sw"><button type="button" data-sw="student">Ученик</button><button type="button" data-sw="teacher">Препод.</button><button type="button" data-sw="admin">Админ</button></div></div>
+  <div class="me" id="me"></div>
+ </aside>
+ <main class="mn">
+  <div class="mtop"><button class="mb" id="mb" type="button" aria-label="Меню">☰</button><a class="logo" href="index.html"><i>A</i>Akademia</a></div>
+  <div class="demo">Демо-режим: данные вымышленные, хранятся только в вашем браузере · <a href="#" id="rst" style="text-decoration:underline">сбросить</a></div>
+  <div id="main"></div>
+  <p class="mut" style="margin-top:40px;font-size:12px">Демо-проект студии noise. Компания вымышленная.</p>
+ </main>
+</section>
+<div class="nt" id="nt"><i>✓</i><p id="ntp"></p></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script><script src="js/kit.js"></script>
+<script src="cab.js"></script>
+</body>
+</html>
