@@ -310,3 +310,4 @@ h1,h2,h3{font-weight:600;letter-spacing:-.045em}
 .try h2{font-size:clamp(46px,6.4vw,104px);letter-spacing:-.055em}
 .flow .pn,.flow .tape{color:var(--ink)}
 .flow .note{color:#fff}
+.crs{margin:10px 0 0;transform:none;padding:26px 0;clip-path:polygon(0 22%,100% 0,100% 78%,0 100%)}
