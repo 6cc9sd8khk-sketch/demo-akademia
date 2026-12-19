@@ -1,137 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akademia — своя платформа онлайн-школы: курсы, домашки, кабинеты</title>
-<meta name="description" content="Платформа онлайн-школы с кабинетами ученика, преподавателя и администратора. Уроки, проверка домашних заданий, оплата, сертификаты и аналитика — в одном месте.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%235B4BFF%22/%3E%3Ccircle cx=%2227%22 cy=%2227%22 r=%227%22 fill=%22%23D4F24A%22/%3E%3Cpath d=%22M9 23l7-15 7 15M12 18h8%22 stroke=%22%23fff%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akademia — своя платформа для онлайн-школы: уроки, домашки, оплаты в одном кабинете</title>
+<meta name="description" content="Akademia заменяет онлайн-школе пять сервисов: сайт, платформу курсов, CRM, рассылки и видеохостинг. Демо-кабинет ученика, преподавателя и админа — пароль demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E1E21'/%3E%3Cpath d='M9 24l7-16 7 16M12 18h8' stroke='%23fff' stroke-width='2.6' fill='none'/%3E%3Ccircle cx='25' cy='7' r='3' fill='%23E3401B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="js/kit.css?v=3">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;700&family=Pangolin&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
-<div class="pl" aria-hidden="true"><div class="pl-in"><svg viewBox="0 0 150 60"><path id="plp" d="M6 54C40 54 40 6 75 6S110 54 144 54" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><circle id="pld" r="8" fill="#D4F24A" cx="6" cy="54"/></svg><span>A</span><span>→</span><span>Б</span></div></div>
-<div class="k-bar"></div><div class="k-grain"></div>
-
-<header class="hd" id="hd">
- <a class="logo" href="#top"><i>A</i>Akademia</a>
- <nav><a href="#flow">Как это работает</a><a href="#roles">Роли</a><a href="#feat">Возможности</a><a href="#calc">Экономия</a></nav>
- <a class="btn" href="app.html" data-mag>Войти в демо</a>
+<a class="skip" href="#main">К содержанию</a>
+<header class="hd w">
+  <a class="logo" href="index.html" aria-label="Akademia, на главную">Akademia<i></i></a>
+  <nav class="nav" aria-label="Разделы"><a href="#flow">Как это работает</a><a href="#roles">Роли</a><a href="#feat">Возможности</a><a href="#calc">Цена</a></nav>
+  <a class="btn" href="app.html">Войти в демо</a>
 </header>
 
-<main id="top">
-<section class="hero w">
- <div>
-  <p class="ey">Платформа для онлайн-школы</p>
-  <h1 data-split data-manual>Школа, где <em>всё связано</em></h1>
-  <p class="ld">Ученик сдаёт домашку — преподаватель сразу видит её в очереди — админ видит, как растёт доходимость. Одна платформа вместо пяти сервисов и таблиц.</p>
-  <div class="h-b"><a class="btn" href="app.html" data-mag>Открыть демо-кабинет</a><a class="btn o" href="#flow" data-mag>Как это работает</a></div>
-  <div class="h-n"><div><b data-count="1284">0</b><span>учеников в демо-школе</span></div><div><b><em style="font-style:normal" data-count="68">0</em>%</b><span>доходимость курсов</span></div><div><b>24 ч</b><span>на проверку ДЗ</span></div></div>
- </div>
- <div class="h-v" id="hv">
-  <div class="uc c1" data-d="1.2"><div class="cv" style="background-image:url(img/p3.webp)"><span>Испанский с нуля</span></div><div class="bd"><small>Урок 4 из 6 · Мария Ильина</small><div class="pbar"><i style="width:62%"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mut)"><span>3 урока пройдено</span><b style="font-size:13px;color:var(--ink)">62%</b></div></div></div>
-  <div class="uc c2" data-d=".7"><small>Проверка · Ирина К.</small><b>ДЗ принято</b><div class="gr"><i>1</i><i>2</i><i>3</i><i>4</i><i class="on">5</i></div></div>
-  <div class="uc c3" data-d="1"><small>Выручка, декабрь</small><b>€ 18 420</b> <span style="font:500 12px 'IBM Plex Mono';color:var(--gr)">▲ 12%</span><div class="ch"><i style="height:38%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:70%"></i><i style="height:84%"></i><i style="height:100%"></i></div></div>
-  <div class="uc c4" data-d="1.5"><div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#ECEAFF" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#5B4BFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="52"/></svg><b>68%</b></div><div><small>Доходимость</small><div class="av" style="margin-top:6px"><i style="background:#5B4BFF">ИК</i><i style="background:#19B36B">ПД</i><i style="background:#F59E0B">ЕМ</i><i style="background:#13121F">+9</i></div></div></div>
-  <div class="uc c5" data-d=".5"><i>✓</i><p>Урок засчитан<br><small>открыт «Магазин и кафе»</small></p></div>
- </div>
-</section>
+<main id="main">
+<div class="desk" id="desk">
+  <svg class="spine" id="spine" aria-hidden="true"><path class="c0" id="sp0"/><path class="c1" id="sp1"/><path class="c2" id="sp2"/></svg>
 
-<div class="mq" data-marquee data-speed="40"><div class="mq-t"><div>Испанский с нуля<i></i>Frontend-разработка<i></i>Финансы для фрилансера<i></i>Английский для IT<i></i>Гитара за 30 дней<i></i>Йога дома<i></i></div><div aria-hidden="true">Испанский с нуля<i></i>Frontend-разработка<i></i>Финансы для фрилансера<i></i>Английский для IT<i></i>Гитара за 30 дней<i></i>Йога дома<i></i></div></div></div>
+  <section class="hero w" id="top" aria-labelledby="h1">
+    <canvas class="rope" id="rope" aria-hidden="true"></canvas>
+    <div class="plugs" id="plugs"></div>
+    <div class="hero-t">
+      <h1 id="h1">Одна вилка вместо пяти</h1>
+      <p class="lead">Akademia — своя платформа для онлайн-школы. Уроки, домашки, оплаты и&nbsp;аналитика живут в&nbsp;одном кабинете, а&nbsp;не&nbsp;в&nbsp;пяти сервисах и&nbsp;таблице с&nbsp;оценками.</p>
+      <div class="acts">
+        <a class="btn" href="app.html">Открыть демо-кабинет</a>
+        <a class="ln" href="#flow">Как это работает</a>
+      </div>
+    </div>
+    <div class="strip-slot" id="slot" aria-hidden="true"></div>
+    <div class="meter" id="meter" aria-live="polite">
+      <p class="meter-n" id="m-n">Сейчас в розетке пять сервисов</p>
+      <p class="meter-v" id="m-v">14 700 ₽ <small>в месяц</small></p>
+      <p class="meter-s" id="m-s"><span class="tape">тяните!</span>Выдерните лишние провода: потяните за вилку или нажмите на неё.</p>
+      <button class="meter-r ln" id="m-r" type="button" hidden>Вставить всё обратно</button>
+    </div>
+  </section>
 
-<section class="fl" id="flow">
- <div class="fl-in">
-  <div class="fl-t">
-   <h2>Одна домашка — <em>три кабинета</em></h2>
-   <div class="fl-c" id="flc"><small>Шаг 1 из 5 · ученик</small><p>Ирина пишет ответ на задание прямо под видеоуроком.</p><div class="fl-st" id="flst"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+  <section class="flow w" id="flow" aria-labelledby="flow-h">
+    <div class="sec-h st-h">
+      <h2 id="flow-h">Одна домашка — три кабинета</h2>
+      <p>Листайте: работа Ирины пройдёт по&nbsp;проводу от&nbsp;ученика к&nbsp;преподавателю и&nbsp;админу. Никто ничего не&nbsp;пересылает руками.</p>
+    </div>
+
+    <div class="st r" id="stS">
+      <div class="pn" id="pS">
+        <div class="pn-h"><i style="background:#3D5A80">ИК</i><div><b>Ирина Ковалёва</b><small>Ученик</small></div><span class="bdg">Урок 4</span></div>
+        <div class="box"><div class="lbl">Домашнее задание: глаголы ser и estar</div><div class="ta"><span id="tat"></span><span class="cur" aria-hidden="true"></span></div></div>
+        <div class="sb" id="sbS">Отправить на проверку</div>
+        <div class="mods"><div class="dn"><i>✓</i>Артикли и род</div><div class="cu" id="m4"><i>4</i>Глаголы ser и estar</div><div class="lk" id="m5"><i>5</i>Магазин и кафе — откроется после ДЗ</div></div>
+      </div>
+      <div class="st-t">
+        <h3>Ирина сдаёт домашку прямо под уроком</h3>
+        <p>Не в Телеграм, не на почту и не в комментарии к видео. Ответ сразу привязан к уроку, курсу и ученице.</p>
+        <span class="tape">раньше: «Мария, я скинула в личку»</span>
+      </div>
+    </div>
+
+    <div class="st" id="stT">
+      <div class="pn" id="pT">
+        <div class="pn-h"><i style="background:#2B8A52">МИ</i><div><b>Мария Ильина</b><small>Преподаватель</small></div><span class="bdg" id="qn">В очереди: 2</span></div>
+        <div class="q" id="qT">
+          <div class="nw" id="qI" hidden><i style="background:#3D5A80">И</i>Ирина К.: ser и estar<em>новая</em></div>
+          <div><i style="background:#B7791F">Е</i>Елена М.: артикли<em>новая</em></div>
+          <div><i style="background:#6B6B73">П</i>Павел Д.: CSS Grid<em>новая</em></div>
+        </div>
+        <div class="box"><div class="lbl">Оценка</div><div class="stars" id="stars"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></div>
+        <div class="box"><div class="lbl">Комментарий</div><div class="ta" style="min-height:44px"><span id="cmt"></span></div></div>
+        <div class="sb" id="sbT">Принять работу</div>
+        <div class="note" id="note"><b>Ирине в Телеграм:</b>Мария проверила ДЗ — 5. Открыт урок 5 «Магазин и кафе».</div>
+      </div>
+      <div class="st-t">
+        <h3>Через секунду работа у&nbsp;Марии в&nbsp;очереди</h3>
+        <p>Оценка и&nbsp;комментарий в&nbsp;один клик. Ирине тут же приходит уведомление, и&nbsp;открывается следующий урок.</p>
+        <span class="tape">раньше: проверка раз в неделю</span>
+      </div>
+    </div>
+
+    <div class="st r" id="stA">
+      <div class="pn" id="pA">
+        <div class="pn-h"><i style="background:#1E1E21">АШ</i><div><b>Админ школы</b><small>Администратор</small></div><span class="bdg">Декабрь</span></div>
+        <div class="kp"><div><small>Доходимость</small><b id="kA1">68%</b><em id="kA1d">+4 п.п. за месяц</em></div><div><small>Проверено ДЗ</small><b id="kA2">412</b><em>за месяц</em></div><div><small>Среднее время проверки</small><b id="kA3">9 ч</b><em>норма 24 ч</em></div><div><small>Выручка</small><b>1,84 млн ₽</b><em>+12%</em></div></div>
+        <div class="box"><div class="lbl">Завершённые уроки по дням</div><div class="bars" id="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:58%"></i><i id="bL" class="on" style="height:30%"></i></div></div>
+        <div class="box"><div class="lbl">Лента</div><div class="feed" id="feed"><div class="nw" id="fI" hidden>Ирина К. сдала урок 4, открыт урок 5</div><div>Павел Д. купил «Frontend-разработку»</div><div>Елена М. отправила ДЗ</div></div></div>
+      </div>
+      <div class="st-t">
+        <h3>Админ видит, как растёт доходимость</h3>
+        <p>Выручка, проверки и&nbsp;то, на&nbsp;каком уроке ученики бросают курс. Без выгрузок в&nbsp;Excel и&nbsp;без вопроса «а&nbsp;кто это проверял?».</p>
+        <span class="tape">раньше: сводная таблица по пятницам</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="roles w" id="roles" aria-labelledby="roles-h">
+  <div class="sec-h"><h2 id="roles-h">Войдите под любой ролью</h2><p>Пароль везде один — demo. Отправьте домашку как ученик, переключитесь на&nbsp;преподавателя — работа уже в&nbsp;очереди. Данные хранятся только в&nbsp;вашем браузере.</p></div>
+  <div class="rl-g">
+    <a class="ro" href="app.html?r=student"><h3>Ученик</h3><ul><li>Курсы с&nbsp;прогрессом и&nbsp;серией занятий</li><li>Видеоурок, конспект, материалы</li><li>Сдача домашки и&nbsp;статус проверки</li><li>Сертификат после итогового теста</li></ul><span class="go">Войти как ученик <span aria-hidden="true">↗</span></span><span class="pw">student@akademia.demo, пароль demo</span></a>
+    <a class="ro" href="app.html?r=teacher"><h3>Преподаватель</h3><ul><li>Очередь работ на&nbsp;проверку</li><li>Оценка и&nbsp;комментарий в&nbsp;один клик</li><li>Группы и&nbsp;прогресс учеников</li><li>Расписание вебинаров</li></ul><span class="go">Войти как преподаватель <span aria-hidden="true">↗</span></span><span class="pw">teacher@akademia.demo, пароль demo</span></a>
+    <a class="ro" href="app.html?r=admin"><h3>Администратор</h3><ul><li>Выручка, доходимость, возвраты</li><li>Ученики и&nbsp;доступы</li><li>Курсы, цены и&nbsp;потоки</li><li>Всё без выгрузок в&nbsp;Excel</li></ul><span class="go">Войти как админ <span aria-hidden="true">↗</span></span><span class="pw">admin@akademia.demo, пароль demo</span></a>
   </div>
-  <div class="fl-p" id="flp">
-   <div class="pn" id="pS">
-    <div class="pn-h"><i style="background:#5B4BFF">ИК</i><div><b>Ирина Ковалёва</b><small>Ученик</small></div><span class="bdg">Урок 4</span></div>
-    <div class="box"><div class="lbl">Домашнее задание · Глаголы ser и estar</div><div class="ta" id="ta"><span id="tat"></span><span class="cur"></span></div></div>
-    <div class="sb" id="sbS">Отправить на проверку</div>
-    <div class="st-r"><div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#33314C" stroke-width="8"/><circle id="rgS" cx="32" cy="32" r="26" fill="none" stroke="#D4F24A" stroke-width="8" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="81.7"/></svg><b id="rgT">50%</b></div><div style="font-size:13px;color:#C9C6DA">Курс «Испанский с нуля»<br><span id="stS" style="color:#8E8BA6">3 из 6 уроков</span></div></div>
-    <div class="mods" id="mdS"><div class="dn"><i>✓</i>Артикли и род</div><div class="cu" id="m4"><i>4</i>Глаголы ser и estar</div><div class="lk" id="m5"><i>🔒</i>Магазин и кафе</div></div>
-   </div>
-   <div class="pn" id="pT">
-    <div class="pn-h"><i style="background:#19B36B">МИ</i><div><b>Мария Ильина</b><small>Преподаватель</small></div><span class="bdg" id="qn">В очереди: 2</span></div>
-    <div class="q" id="qT"><div class="nw" id="qI" style="opacity:0"><i style="background:#5B4BFF">И</i>Ирина К. · Глаголы ser…<span id="qIs">новая</span></div><div><i style="background:#F59E0B">Е</i>Елена М. · Падежи<span>новая</span></div><div><i style="background:#19B36B">П</i>Павел Д. · CSS Grid<span>новая</span></div></div>
-    <div class="box"><div class="lbl">Оценка</div><div class="stars" id="stT"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></div>
-    <div class="box"><div class="lbl">Комментарий</div><div class="ta" style="min-height:44px"><span id="cmt"></span></div></div>
-    <div class="sb" id="sbT" style="background:#2E2C45">Принять работу</div>
-   </div>
-   <div class="pn" id="pA">
-    <div class="pn-h"><i style="background:#F59E0B">АШ</i><div><b>Админ школы</b><small>Администратор</small></div><span class="bdg">Декабрь</span></div>
-    <div class="kp"><div><small>Доходимость</small><b id="kA1">68%</b><em id="kA1d">▲ 4 п.п.</em></div><div><small>Проверено ДЗ</small><b id="kA2">412</b><em>за месяц</em></div><div><small>Ср. время проверки</small><b id="kA3">9 ч</b><em>норма 24 ч</em></div><div><small>Выручка</small><b>€ 18 420</b><em>▲ 12%</em></div></div>
-    <div class="box"><div class="lbl">Завершённые уроки по дням</div><div class="bars" id="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:58%"></i><i id="bL" class="on" style="height:30%"></i></div></div>
-    <div class="box"><div class="lbl">Лента</div><div class="feed" id="feed"><div>Павел Д. купил «Frontend-разработку»</div><div>Елена М. отправила ДЗ</div></div></div>
-   </div>
-   <div class="pk" id="pk"><b>ДЗ · Ирина К.</b>Глаголы ser и estar</div>
+</section>
+
+<section class="feat w" id="feat" aria-labelledby="feat-h">
+  <div class="sec-h"><h2 id="feat-h">Что ещё внутри</h2><p>То, ради чего школы обычно докупают шестой сервис.</p></div>
+  <div class="fe-g">
+    <article class="fb wd"><h3>Уроки открываются по&nbsp;расписанию</h3><p>По дате или после сданной домашки. Ученики не&nbsp;перепрыгивают через темы и&nbsp;не&nbsp;выгорают на&nbsp;третьей неделе.</p>
+      <div class="vis drip"><div class="dn"><b>Неделя 1</b><small>пройдена</small></div><div class="dn"><b>Неделя 2</b><small>пройдена</small></div><div class="op"><b>Неделя 3</b><small>открыта сегодня</small></div><div class="lk"><b>Неделя 4</b><small>через 7 дней</small></div><div class="lk"><b>Итог</b><small>после ДЗ</small></div></div></article>
+    <article class="fb wd"><h3>Где ученики бросают курс</h3><p>Видно по&nbsp;каждому уроку. Здесь половина группы ушла на&nbsp;четвёртом — значит, его и&nbsp;переделываем.</p>
+      <div class="vis"><div class="fun"><i style="height:100%"></i><i style="height:88%"></i><i style="height:79%"></i><i class="drop" style="height:42%"></i><i style="height:39%"></i><i style="height:37%"></i></div><div class="fun-l"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></div></article>
+    <article class="fb"><h3>Сертификаты сами</h3><p>PDF с&nbsp;номером приходит после итогового теста.</p><div class="vis cert"><small>№ AK-2026-0412</small><b>Финансы для фрилансера</b><small>Ирина Ковалёва, 14.11.2026</small></div></article>
+    <article class="fb"><h3>Уведомления в&nbsp;Телеграм</h3><p>Ученик узнаёт об&nbsp;оценке сразу, а&nbsp;не&nbsp;через неделю.</p><div class="vis tg"><div>Мария Ильина проверила ДЗ: 5</div><div>Спасибо! Уже открываю урок 5</div></div></article>
+    <article class="fb"><h3>Оплата и&nbsp;рассрочка</h3><p>Карты, СБП, счёт для компаний и&nbsp;оплата частями. Доступ открывается сам после оплаты.</p><div class="vis pay"><span>Карта</span><span>СБП</span><span>Счёт</span><span>Долями</span><span>Зарубежные карты</span></div></article>
   </div>
- </div>
 </section>
 
-<section class="rl w" id="roles">
- <div class="sh"><div><p class="ey">Демо работает по-настоящему</p><h2 data-split>Войдите под любой ролью</h2></div><p data-up>Отправьте домашку как ученик, переключитесь на преподавателя — работа уже в очереди. Данные хранятся только в вашем браузере.</p></div>
- <div class="rl-g">
-  <a class="ro" href="app.html?r=student" data-tilt><span class="ic" style="background:#ECEAFF"><svg viewBox="0 0 32 32" fill="none" stroke="#5B4BFF" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12l13-6 13 6-13 6z"/><path d="M8 15v7c4 3 12 3 16 0v-7"/></svg></span><h3>Ученик</h3><ul><li>Курсы с прогрессом и серией занятий</li><li>Видеоурок, конспект, материалы</li><li>Сдача домашки и статус проверки</li><li>Сертификат после итогового теста</li></ul><div class="go"><span>Войти как ученик</span><i>→</i></div><span class="pw">student@akademia.demo · demo</span></a>
-  <a class="ro" href="app.html?r=teacher" data-tilt><span class="ic" style="background:#E4F7ED"><svg viewBox="0 0 32 32" fill="none" stroke="#19B36B" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="5" width="22" height="22" rx="5"/><path d="M10 16l4 4 8-9"/></svg></span><h3>Преподаватель</h3><ul><li>Очередь работ на проверку</li><li>Оценка и комментарий в один клик</li><li>Группы и прогресс учеников</li><li>Расписание вебинаров</li></ul><div class="go"><span>Войти как преподаватель</span><i>→</i></div><span class="pw">teacher@akademia.demo · demo</span></a>
-  <a class="ro" href="app.html?r=admin" data-tilt><span class="ic" style="background:#FFF3DC"><svg viewBox="0 0 32 32" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"><path d="M5 27V15M12 27V9M19 27V18M26 27V5"/></svg></span><h3>Администратор</h3><ul><li>Выручка, доходимость, возвраты</li><li>Ученики и доступы</li><li>Курсы, цены и потоки</li><li>Всё без выгрузок в Excel</li></ul><div class="go"><span>Войти как админ</span><i>→</i></div><span class="pw">admin@akademia.demo · demo</span></a>
- </div>
-</section>
-
-<section class="w" id="feat">
- <div class="sh"><div><p class="ey">Возможности</p><h2 data-split>Всё, что нужно школе</h2></div></div>
- <div class="ft-g" data-stagger=".08">
-  <div class="fb"><h3>Уроки открываются по расписанию</h3><p>Модули открываются по дате или после сданной домашки — ученики не перепрыгивают через темы и не выгорают.</p><div class="vis drip"><div><b>Неделя 1</b><small>✓ пройдено</small></div><div><b>Неделя 2</b><small>✓ пройдено</small></div><div class="op"><b>Неделя 3</b><small>открыта сегодня</small></div><div class="lk"><b>Неделя 4</b><small>🔒 через 7 дней</small></div><div class="lk"><b>Итог</b><small>🔒 после ДЗ</small></div></div></div>
-  <div class="fb dk"><h3>Сертификаты сами</h3><p>PDF с номером выдаётся после итогового теста.</p><div class="vis cert"><small>№ AK-2026-0412</small><b>Финансы для фрилансера</b><small>Ирина Ковалёва · 14.11.2026</small></div></div>
-  <div class="fb vi"><h3>Уведомления в Telegram</h3><p>Ученик узнаёт об оценке сразу, а не через неделю.</p><div class="vis msg"><div>Мария Ильина проверила ДЗ: 5 ★</div><div>Спасибо! 🙌</div></div></div>
-  <div class="fb"><h3>Оплата и рассрочка</h3><p>Российские и зарубежные карты, счёт для компаний, оплата частями.</p><div class="vis pay"><span>Visa</span><span>Mastercard</span><span>Dina</span><span>IPS QR</span><span>Счёт</span></div></div>
-  <div class="fb"><h3>Аналитика без Excel</h3><p>Где ученики бросают курс — видно по каждому уроку.</p><div class="vis bars" style="height:80px"><i style="height:100%;background:#5B4BFF"></i><i style="height:86%;background:#5B4BFF"></i><i style="height:74%;background:#5B4BFF"></i><i style="height:41%;background:#FF6B4A"></i><i style="height:38%;background:#ECEAFF"></i><i style="height:35%;background:#ECEAFF"></i></div></div>
- </div>
-</section>
-
-<section class="calc w" id="calc">
- <div class="sh"><div><p class="ey">Калькулятор</p><h2 data-split>Сколько стоят пять сервисов</h2></div><p data-up>Отметьте, чем пользуется школа сейчас. Цены — средние по рынку, оценка ориентировочная.</p></div>
- <div class="cl-g">
-  <div class="cl-in">
-   <label><span>Учеников в месяц <b id="cnV">300</b></span><input type="range" id="cn" min="50" max="3000" step="50" value="300"></label>
-   <div class="svc" id="svc">
-    <label><input type="checkbox" data-p="29" data-k="0" checked>Конструктор сайта<em>€29</em></label>
-    <label><input type="checkbox" data-p="99" data-k=".12" checked>Платформа курсов<em>€99 + за учеников</em></label>
-    <label><input type="checkbox" data-p="39" data-k=".03" checked>CRM и заявки<em>€39</em></label>
-    <label><input type="checkbox" data-p="25" data-k=".04" checked>Рассылки<em>€25</em></label>
-    <label><input type="checkbox" data-p="19" data-k=".05" checked>Видеохостинг<em>€19</em></label>
-   </div>
+<section class="calc w" id="calc" aria-labelledby="calc-h">
+  <div class="sec-h"><h2 id="calc-h">Сколько стоят ваши провода</h2><p>Отметьте, чем школа пользуется сейчас. Цены средние по&nbsp;рынку на&nbsp;декабрь 2026, оценка ориентировочная.</p></div>
+  <div class="cl-g">
+    <div class="cl-in">
+      <label class="sl" for="stu">Учеников в&nbsp;месяц <b id="stuV">300</b><input type="range" id="stu" min="50" max="2000" step="50" value="300"></label>
+      <div class="sv" id="sv"></div>
+    </div>
+    <div class="cl-out" aria-live="polite">
+      <div class="cl-row"><span>Пять сервисов</span><b id="cA">0 ₽</b></div>
+      <div class="cl-row"><span>Akademia, всё включено</span><b id="cB">0 ₽</b></div>
+      <div class="cl-tot"><small>Экономия за&nbsp;два года</small><b id="cS">0 ₽</b></div>
+      <div class="tar" id="tar"><div data-t="300"><b>4 900 ₽</b>до 300 учеников</div><div data-t="1000"><b>7 900 ₽</b>до 1000</div><div data-t="99999"><b>12 900 ₽</b>больше 1000</div></div>
+      <p>В месяц, без процента с&nbsp;продаж. Хостинг, поддержка и&nbsp;обновления входят.</p>
+      <span class="tape">+ данные учеников остаются у вас</span>
+    </div>
   </div>
-  <div class="cl-out">
-   <small>В месяц</small>
-   <div class="cmpb"><div><span>Пять сервисов<b id="oA">€ 0</b></span><i><u id="bA"></u></i></div><div><span>Своя платформа Akademia (хостинг и поддержка)<b id="oB">€ 0</b></span><i><u id="bB"></u></i></div></div>
-   <div class="sav"><small>Экономия за 2 года</small><b id="sv">€ 0</b><p>Плюс данные учеников остаются у вас, а не в чужом сервисе.</p></div>
+</section>
+
+<section class="move w" id="move" aria-labelledby="move-h">
+  <div class="sec-h"><h2 id="move-h">Переезд за&nbsp;пять дней</h2><p>Переносим сами и&nbsp;бесплатно. Ученики не&nbsp;заметят ничего, кроме нового входа.</p></div>
+  <ol class="mv-l">
+    <li><b>Ученики и оплаты</b><p>Выгружаем базу и&nbsp;историю платежей из&nbsp;старой платформы.</p></li>
+    <li><b>Курсы и домашки</b><p>Переносим уроки, видео, задания и&nbsp;уже проверенные работы.</p></li>
+    <li><b>Оплата и домен</b><p>Подключаем эквайринг и&nbsp;ваш адрес, например learn.vashashkola.ru.</p></li>
+    <li><b>Неделя вдвоём</b><p>Старая и&nbsp;новая платформы работают параллельно, пока вы не&nbsp;убедитесь.</p></li>
+    <li><b>Выдёргиваем провода</b><p>Отключаем старые сервисы и&nbsp;перестаём за&nbsp;них платить.</p></li>
+  </ol>
+</section>
+
+<section class="quote w" aria-label="Отзыв">
+  <img src="img/p27.webp" alt="Мария Ильина за ноутбуком" loading="lazy">
+  <div>
+    <blockquote>«Раньше домашки приходили в&nbsp;Телеграм, оценки жили в&nbsp;таблице, а&nbsp;ученики терялись на&nbsp;втором уроке. Теперь доходимость 68%, и&nbsp;я&nbsp;проверяю работы за&nbsp;вечер.»</blockquote>
+    <cite><b>Мария Ильина</b>, основательница школы испанского «Речь», 640 учеников</cite>
   </div>
- </div>
 </section>
 
-<section class="qt w">
- <figure data-img><img src="img/p27.webp" alt="Преподаватель работает за ноутбуком с тетрадью" data-parallax=".06"></figure>
- <div><p class="ey" style="margin-bottom:24px">Школа испанского языка</p><blockquote data-scrub-words>Раньше домашки приходили в Телеграм, оценки жили в таблице, а ученики терялись на втором уроке. Теперь <em>доходимость 68%</em>, и я проверяю работы за вечер.</blockquote><cite><b>Мария Ильина</b> · основательница школы «Речь», 640 учеников</cite></div>
-</section>
-
-<section class="cta" id="cta">
- <div class="w">
-  <h2 data-split>Попробуйте за минуту</h2>
-  <p>Пароль везде один — demo. Ничего не нужно устанавливать.</p>
-  <div class="cta-b"><a class="btn li" href="app.html?r=student" data-mag>Я ученик</a><a class="btn" href="app.html?r=teacher" data-mag>Я преподаватель</a><a class="btn" href="app.html?r=admin" data-mag>Я админ</a></div>
-  <div class="big" aria-hidden="true">Akademia</div>
-  <div class="ft"><span>© 2026 Akademia — платформа онлайн-школы</span><span>Демо-проект студии noise. Компания вымышленная.</span></div>
- </div>
+<section class="try w" id="try" aria-labelledby="try-h">
+  <h2 id="try-h">Попробуйте за&nbsp;минуту</h2>
+  <p>Пароль везде один — demo. Ничего не&nbsp;нужно устанавливать.</p>
+  <div class="acts">
+    <a class="btn" href="app.html?r=student">Я ученик</a>
+    <a class="btn" href="app.html?r=teacher">Я преподаватель</a>
+    <a class="btn" href="app.html?r=admin">Я админ</a>
+  </div>
 </section>
 </main>
-<div class="toast" id="toast" role="status"></div>
 
-<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script><script src="js/kit.js?v=4"></script>
-<script src="app.js"></script>
+<footer class="ft w">
+  <a class="logo" href="index.html">Akademia<i></i></a>
+  <span>© 2026 Akademia, платформа для онлайн-школ</span>
+  <nav aria-label="Ссылки"><a href="#flow">Как это работает</a><a href="#calc">Цена</a><a href="app.html">Демо-кабинет</a></nav>
+  <span class="ft-d">Демо-проект студии noise. Компания вымышленная.</span>
+</footer>
+<script src="app.js?v=10"></script>
 </body>
 </html>
