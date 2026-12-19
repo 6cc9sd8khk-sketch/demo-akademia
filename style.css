@@ -260,3 +260,53 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.02}
   .ta .cur{animation:none}
   .note,.bars i,.stars i,.sb,.q div{transition:none}
 }
+
+/* ── смесь со старой версией: фиолетовый + лайм, Geologica, тёмный блок кабинетов ── */
+:root{--desk:#F6F5F1;--ink:#13121F;--mut:#6E6C7E;--line:#E4E2EA;--tape:#D4F24A;--vi:#5B4BFF;--vi2:#ECEAFF;--red:#5B4BFF}
+body{font-family:Geologica,system-ui,sans-serif}
+h1,h2,h3{font-weight:600;letter-spacing:-.045em}
+.hero h1{font-size:clamp(52px,7.4vw,124px);line-height:.92;letter-spacing:-.055em}
+.hl{background:linear-gradient(transparent 52%,var(--tape) 52% 94%,transparent 94%);padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.btn{background:var(--vi);border-radius:16px;font-weight:600}
+.btn:hover{background:var(--ink)}
+.btn::before{background:#2e2490}
+.btn:hover::before,.btn:focus-visible::before{background:var(--tape);box-shadow:0 0 10px 2px rgba(212,242,74,.8)}
+.btn.lt{background:#fff}
+.logo{font-weight:600;letter-spacing:-.045em}
+.logo i{width:9px;height:9px;background:var(--tape);box-shadow:0 0 0 2px var(--vi)}
+.spine .c1{stroke:var(--vi)}
+.spine .c2{stroke:rgba(255,255,255,.35)}
+.pulse i{background:var(--tape);box-shadow:0 0 0 4px rgba(91,75,255,.35),0 0 18px 4px rgba(212,242,74,.7)}
+.meter-v{color:var(--vi)}
+
+/* бегущая строка курсов из старой версии */
+.crs{position:relative;z-index:2;overflow:hidden;background:var(--vi);color:#fff;padding:18px 0;transform:rotate(-1.2deg);margin:10px -10px 0;box-shadow:0 14px 30px -14px rgba(59,45,216,.6)}
+.crs-in{display:flex;width:max-content;animation:crs 38s linear infinite}
+.crs span{font:600 clamp(22px,2.4vw,36px)/1 Geologica,sans-serif;letter-spacing:-.04em;padding:0 26px;display:flex;align-items:center;gap:52px;white-space:nowrap}
+.crs span::after{content:'';width:14px;height:14px;border-radius:4px;background:var(--tape);transform:rotate(45deg);margin-left:26px}
+@keyframes crs{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.crs-in{animation:none}}
+
+/* кабинеты — тёмный стол, как в старой версии */
+.flow{background:var(--ink);color:#fff;margin-top:-30px;padding-top:140px}
+.flow .sec-h p,.flow .st-t p{color:#B9B6CC}
+.flow .st-t h3,.flow .sec-h h2{color:#fff}
+.flow .pn{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 28px 60px -20px rgba(0,0,0,.7)}
+.flow .sb{background:var(--vi)}
+.flow .stars i.on,.flow .bars i.on{background:var(--vi)}
+.flow .q .nw em{background:var(--vi)}
+.note{background:var(--vi)}
+
+/* фиолетовые акценты ниже */
+.ro li::before{background:var(--vi)}
+.stars i.on,.bars i.on{background:var(--vi)}
+.fun i.drop{background:var(--vi)}
+.cert{background:var(--vi)}
+.cert::after{background:var(--tape);box-shadow:0 0 10px rgba(212,242,74,.8)}
+.tg div+div{background:var(--vi)}
+.cl-out{background:var(--vi)}
+.cl-out .tape{color:var(--ink)}
+.try{background:var(--vi2);border-top:0;margin-top:40px}
+.try h2{font-size:clamp(46px,6.4vw,104px);letter-spacing:-.055em}
+.flow .pn,.flow .tape{color:var(--ink)}
+.flow .note{color:#fff}
